@@ -2,7 +2,7 @@
 
 **From the messy exports of a maintenance system to the numbers a plant decides with: MTBF, MTTR, availability and cost per machine and component.**
 
-[![CI](https://github.com/<your-user>/plant-maintenance-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-user>/plant-maintenance-analytics/actions)
+[![CI](https://github.com/cristiandavidpb97-ui/plant-maintenance-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/cristiandavidpb97-ui/plant-maintenance-analytics/actions)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 ![dbt](https://img.shields.io/badge/dbt-1.12-orange)
 ![SQL](https://img.shields.io/badge/SQL-DuckDB%20%7C%20PostgreSQL-informational)
@@ -135,7 +135,7 @@ plant-maintenance-analytics/
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-user>/plant-maintenance-analytics.git
+git clone https://github.com/cristiandavidpb97-ui/plant-maintenance-analytics.git
 cd plant-maintenance-analytics
 python -m venv .venv && .venv\Scripts\activate      # Windows (source .venv/bin/activate on Linux/macOS)
 pip install -r requirements-dev.txt
