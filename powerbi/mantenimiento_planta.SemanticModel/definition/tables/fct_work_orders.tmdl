@@ -1,0 +1,462 @@
+table fct_work_orders
+	lineageTag: fc3dbec0-0cf9-50f3-8d7b-1327575680c2
+
+	column order_number
+		dataType: string
+		lineageTag: 49836efe-75ac-5280-9f22-cf7469605f4f
+		summarizeBy: none
+		sourceColumn: order_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_id
+		dataType: string
+		isHidden
+		lineageTag: 794215a4-fd05-569c-a5ff-48da20bd196d
+		summarizeBy: none
+		sourceColumn: asset_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_day
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: b3500ea0-e943-5d62-9def-903f7d402174
+		summarizeBy: none
+		sourceColumn: date_day
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shift_id
+		dataType: string
+		isHidden
+		lineageTag: dd49afd8-b818-55d0-b0ed-7974bee9afd7
+		summarizeBy: none
+		sourceColumn: shift_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_type
+		dataType: string
+		isHidden
+		lineageTag: 785a2835-96f3-5646-8b5d-74cc072b389b
+		summarizeBy: none
+		sourceColumn: order_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_id
+		dataType: string
+		isHidden
+		lineageTag: 750ec05c-ead2-5435-bd05-4d6b76922713
+		summarizeBy: none
+		sourceColumn: component_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column failure_mode_id
+		dataType: string
+		isHidden
+		lineageTag: db700b20-6185-5655-86e6-1cbd6df970bd
+		summarizeBy: none
+		sourceColumn: failure_mode_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column technician_id
+		dataType: string
+		isHidden
+		lineageTag: 4663ef88-a63f-5859-8860-6af24085cd82
+		summarizeBy: none
+		sourceColumn: technician_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan_code
+		dataType: string
+		lineageTag: e0dfe676-b038-56e0-8c24-dd180e71f5b1
+		summarizeBy: none
+		sourceColumn: plan_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority
+		dataType: int64
+		formatString: 0
+		lineageTag: 65ad9a9a-e58a-56e9-9441-c014872110eb
+		summarizeBy: none
+		sourceColumn: priority
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: string
+		lineageTag: 3a5c293e-ae00-56eb-a48c-2ab05ac2e985
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column machine_stopped
+		dataType: boolean
+		lineageTag: e2efc01f-cc26-5609-bf71-27637c05be2d
+		summarizeBy: none
+		sourceColumn: machine_stopped
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_corrective
+		dataType: boolean
+		lineageTag: 6a54f17c-de7d-5ad7-8b77-ea23c19b79c5
+		summarizeBy: none
+		sourceColumn: is_corrective
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_failure
+		dataType: boolean
+		lineageTag: 8e57b7db-6c51-5631-ae93-9380017d287e
+		summarizeBy: none
+		sourceColumn: is_failure
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e30c0ec5-f044-5060-a3dc-a34364574ce4
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column reported_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c1cee757-f569-5f6b-9bae-d8987127cd6d
+		summarizeBy: none
+		sourceColumn: reported_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: fa3ad2e3-a12b-5174-909c-ddbbe43d0425
+		summarizeBy: none
+		sourceColumn: scheduled_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column started_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: de387a90-bfa6-559e-83a1-1767cfc150f2
+		summarizeBy: none
+		sourceColumn: started_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column finished_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 16382239-785a-54e7-b6b5-aef69eeac2de
+		summarizeBy: none
+		sourceColumn: finished_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column response_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c18b9295-8192-532c-aa02-5cc19f4104bf
+		summarizeBy: sum
+		sourceColumn: response_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column repair_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 33a17572-3f53-5c80-b3bf-1297dce61214
+		summarizeBy: sum
+		sourceColumn: repair_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column handson_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c8bb7bbc-8bda-5b88-a774-b4e4fdc4a60c
+		summarizeBy: sum
+		sourceColumn: handson_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column wait_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 70c32692-67d2-593e-90ef-6211d71cabe8
+		summarizeBy: sum
+		sourceColumn: wait_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column downtime_clock_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 30f1356b-0e25-557c-a393-d413b41241be
+		summarizeBy: sum
+		sourceColumn: downtime_clock_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column unplanned_downtime_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 27e230e8-d9e3-5a06-9c70-943799ff6b86
+		summarizeBy: sum
+		sourceColumn: unplanned_downtime_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_downtime_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9c0b5b81-c7ed-5d51-8e0d-230ba660c99e
+		summarizeBy: sum
+		sourceColumn: planned_downtime_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_technicians
+		dataType: int64
+		formatString: 0
+		lineageTag: 078e1acc-c9e5-5dae-bafe-31031661ef3a
+		summarizeBy: sum
+		sourceColumn: n_technicians
+
+		annotation SummarizationSetBy = Automatic
+
+	column labour_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 993b4746-156c-5833-95e6-0e65bf603c63
+		summarizeBy: sum
+		sourceColumn: labour_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column labour_cost
+		dataType: decimal
+		formatString: #,0
+		lineageTag: d33bc5da-06a1-5af0-a141-8892b647f675
+		summarizeBy: sum
+		sourceColumn: labour_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column parts_cost
+		dataType: decimal
+		formatString: #,0
+		lineageTag: 3f73ff30-2561-5d30-8f2b-d4d20e7b5946
+		summarizeBy: sum
+		sourceColumn: parts_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column external_cost
+		dataType: decimal
+		formatString: #,0
+		lineageTag: c52ac01b-db28-51fc-8526-641b4088ec4f
+		summarizeBy: sum
+		sourceColumn: external_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column maintenance_cost
+		dataType: decimal
+		formatString: #,0
+		lineageTag: df4605b7-89a8-5f0e-8c3b-0734a4089d6a
+		summarizeBy: sum
+		sourceColumn: maintenance_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column downtime_cost
+		dataType: decimal
+		formatString: #,0
+		lineageTag: c6768942-e71e-549d-ac3d-f77cc7236ace
+		summarizeBy: sum
+		sourceColumn: downtime_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_since_same_failure
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c3a718d8-e54d-5c22-a2a0-cd8dc998df79
+		summarizeBy: sum
+		sourceColumn: days_since_same_failure
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_repeat_failure
+		dataType: boolean
+		lineageTag: 78f26e53-1108-5c6d-bd7a-32d3df3f66f9
+		summarizeBy: none
+		sourceColumn: is_repeat_failure
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_source
+		dataType: string
+		lineageTag: 8d7bb022-669d-5a1f-9359-931c6928e1bd
+		summarizeBy: none
+		sourceColumn: component_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column failure_mode_source
+		dataType: string
+		lineageTag: 1414911e-d102-555a-9516-bcf502e33fa7
+		summarizeBy: none
+		sourceColumn: failure_mode_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column finish_source
+		dataType: string
+		lineageTag: 62aae90b-e669-5564-95d5-c4cb46977c56
+		summarizeBy: none
+		sourceColumn: finish_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_match
+		dataType: string
+		lineageTag: 21735a37-cbf6-5e41-982f-9341c15051b8
+		summarizeBy: none
+		sourceColumn: asset_match
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_type_reclassified
+		dataType: boolean
+		lineageTag: 4b1ccbc6-b652-5e5d-a967-68c0d221d609
+		summarizeBy: none
+		sourceColumn: is_type_reclassified
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_dates_swapped
+		dataType: boolean
+		lineageTag: 37991f88-f1a4-5780-bd96-8c66b83c4937
+		summarizeBy: none
+		sourceColumn: is_dates_swapped
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_finish_year_fixed
+		dataType: boolean
+		lineageTag: e7618387-b8a2-5862-8e6b-871fa40056bf
+		summarizeBy: none
+		sourceColumn: is_finish_year_fixed
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_finish_imputed
+		dataType: boolean
+		lineageTag: 9af0aba9-b2ed-57ee-afbb-f8925178e4ff
+		summarizeBy: none
+		sourceColumn: is_finish_imputed
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 6f1f6e55-41bf-5164-ac2c-78aa284ef7d0
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_work_orders = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\fct_work_orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"order_number", type text},
+				            {"asset_id", type text},
+				            {"date_day", type date},
+				            {"shift_id", type text},
+				            {"order_type", type text},
+				            {"component_id", type text},
+				            {"failure_mode_id", type text},
+				            {"technician_id", type text},
+				            {"plan_code", type text},
+				            {"priority", Int64.Type},
+				            {"status", type text},
+				            {"machine_stopped", type logical},
+				            {"is_corrective", type logical},
+				            {"is_failure", type logical},
+				            {"created_at", type datetime},
+				            {"reported_at", type datetime},
+				            {"scheduled_date", type date},
+				            {"started_at", type datetime},
+				            {"finished_at", type datetime},
+				            {"response_hours", type number},
+				            {"repair_hours", type number},
+				            {"handson_hours", type number},
+				            {"wait_hours", type number},
+				            {"downtime_clock_hours", type number},
+				            {"unplanned_downtime_hours", type number},
+				            {"planned_downtime_hours", type number},
+				            {"n_technicians", Int64.Type},
+				            {"labour_hours", type number},
+				            {"labour_cost", Currency.Type},
+				            {"parts_cost", Currency.Type},
+				            {"external_cost", Currency.Type},
+				            {"maintenance_cost", Currency.Type},
+				            {"downtime_cost", Currency.Type},
+				            {"days_since_same_failure", type number},
+				            {"is_repeat_failure", type logical},
+				            {"component_source", type text},
+				            {"failure_mode_source", type text},
+				            {"finish_source", type text},
+				            {"asset_match", type text},
+				            {"is_type_reclassified", type logical},
+				            {"is_dates_swapped", type logical},
+				            {"is_finish_year_fixed", type logical},
+				            {"is_finish_imputed", type logical},
+				            {"description", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

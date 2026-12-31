@@ -1,0 +1,82 @@
+table dim_component
+	lineageTag: eaa194e5-9220-5d33-9aac-9eab1442b384
+
+	column component_id
+		dataType: string
+		lineageTag: db2cc458-b5c9-5824-bc67-a3a4b4dbcc50
+		summarizeBy: none
+		sourceColumn: component_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_name_es
+		dataType: string
+		lineageTag: c18ba3ed-42d0-542c-9fc7-40c92ac86bb1
+		summarizeBy: none
+		sourceColumn: component_name_es
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_name_en
+		dataType: string
+		lineageTag: 63164600-b344-548b-bcf9-84eb5fab6776
+		summarizeBy: none
+		sourceColumn: component_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column system_id
+		dataType: string
+		lineageTag: 6531487a-da6b-5442-acf0-ed0bdc685b35
+		summarizeBy: none
+		sourceColumn: system_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column system_name_es
+		dataType: string
+		lineageTag: 2a7adcf7-ccd2-5754-b4ea-6c6cf69ac925
+		summarizeBy: none
+		sourceColumn: system_name_es
+
+		annotation SummarizationSetBy = Automatic
+
+	column system_name_en
+		dataType: string
+		lineageTag: b6a5e44e-5748-54f4-b8ab-93f6816350dc
+		summarizeBy: none
+		sourceColumn: system_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column specialty
+		dataType: string
+		lineageTag: 689a658e-f0da-584d-85c2-418f7e29c337
+		summarizeBy: none
+		sourceColumn: specialty
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_component = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\dim_component.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"component_id", type text},
+				            {"component_name_es", type text},
+				            {"component_name_en", type text},
+				            {"system_id", type text},
+				            {"system_name_es", type text},
+				            {"system_name_en", type text},
+				            {"specialty", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

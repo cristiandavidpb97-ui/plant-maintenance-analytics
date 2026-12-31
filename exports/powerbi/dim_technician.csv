@@ -1,0 +1,20 @@
+technician_id,technician_name,specialty,crew
+T001,Mauricio Buitrago,MEC,A
+T002,Édgar Rodríguez,MEC,A
+T003,Wilson Peña,MEC,A
+T004,Carlos Suárez,ELE,A
+T005,Mauricio Niño,ELE,A
+T006,Édgar Rojas,MEC,B
+T007,Andrés Sánchez,MEC,B
+T008,Camilo Moreno,MEC,B
+T009,Óscar Gómez,ELE,B
+T010,Iván Vargas,ELE,B
+T011,Julián Moreno,MEC,C
+T012,Luis Rojas,MEC,C
+T013,Yesid Garzón,MEC,C
+T014,Yesid López,ELE,C
+T015,Yesid Cárdenas,INS,DAY
+T016,Luis Martínez,INS,DAY
+T017,Óscar Garzón,MEC,DAY
+DESCONOCIDO,Técnico no identificado,ND,ND
+SIN_ASIGNAR,Sin asignar,ND,ND

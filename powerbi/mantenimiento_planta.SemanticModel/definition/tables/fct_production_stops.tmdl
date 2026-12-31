@@ -1,0 +1,133 @@
+table fct_production_stops
+	lineageTag: 2f05f4d7-320b-59d3-8ebd-afa2135b32b5
+
+	column stop_id
+		dataType: string
+		lineageTag: 848dd347-5577-58f1-92f7-31882b229720
+		summarizeBy: none
+		sourceColumn: stop_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_id
+		dataType: string
+		isHidden
+		lineageTag: c4e6534c-a391-5611-98e9-44ac2881a1ea
+		summarizeBy: none
+		sourceColumn: asset_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_day
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: a50ce4dc-af55-5ac8-9107-26559c4b96d8
+		summarizeBy: none
+		sourceColumn: date_day
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shift_id
+		dataType: string
+		isHidden
+		lineageTag: 7cd9cc2a-a290-5d63-bf33-a11b30410794
+		summarizeBy: none
+		sourceColumn: shift_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 16678e2f-22b5-5819-a2ce-9bdca3ced4b4
+		summarizeBy: none
+		sourceColumn: started_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column ended_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5fcb29a8-f8b8-59d9-a306-111dd2312ed8
+		summarizeBy: none
+		sourceColumn: ended_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column stop_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c4666957-1d4c-5923-b6fe-770d7c6aedae
+		summarizeBy: sum
+		sourceColumn: stop_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column cause_name
+		dataType: string
+		lineageTag: 8dceb6bc-eeae-5c0a-ba84-c1ceb093f5b1
+		summarizeBy: none
+		sourceColumn: cause_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cause_group
+		dataType: string
+		lineageTag: 2d9c0b14-900f-5e09-b4d3-2aa8ba0d2912
+		summarizeBy: none
+		sourceColumn: cause_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_maintenance_cause
+		dataType: boolean
+		lineageTag: f2769274-053f-5f91-a58b-f502794cc940
+		summarizeBy: none
+		sourceColumn: is_maintenance_cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column matched_order_number
+		dataType: string
+		lineageTag: c046ea9b-2808-55df-aeb4-4444bf315fee
+		summarizeBy: none
+		sourceColumn: matched_order_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_production_stops = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\fct_production_stops.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"stop_id", type text},
+				            {"asset_id", type text},
+				            {"date_day", type date},
+				            {"shift_id", type text},
+				            {"started_at", type datetime},
+				            {"ended_at", type datetime},
+				            {"stop_hours", type number},
+				            {"cause_name", type text},
+				            {"cause_group", type text},
+				            {"is_maintenance_cause", type logical},
+				            {"matched_order_number", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

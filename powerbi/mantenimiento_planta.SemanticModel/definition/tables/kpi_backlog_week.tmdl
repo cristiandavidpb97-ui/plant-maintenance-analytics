@@ -1,0 +1,73 @@
+table kpi_backlog_week
+	lineageTag: 6d4a0794-c401-58a2-8ead-648db8a0cba7
+
+	column week_start
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: de475fcb-dd44-536a-aa8b-bcb5eacce6d6
+		summarizeBy: none
+		sourceColumn: week_start
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column work_group
+		dataType: string
+		lineageTag: dc87248d-5ed3-5726-ada1-d4e42496a244
+		summarizeBy: none
+		sourceColumn: work_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b561486-337f-5170-9973-9cdcd621f120
+		summarizeBy: sum
+		sourceColumn: open_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_age_days
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9f881f86-7cc3-5d4b-9d95-a8ba55fabc07
+		summarizeBy: sum
+		sourceColumn: average_age_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_orders_over_30_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 56767dd7-fb03-519f-97c9-aef958b3b231
+		summarizeBy: sum
+		sourceColumn: open_orders_over_30_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpi_backlog_week = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\kpi_backlog_week.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"week_start", type date},
+				            {"work_group", type text},
+				            {"open_orders", Int64.Type},
+				            {"average_age_days", type number},
+				            {"open_orders_over_30_days", Int64.Type}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

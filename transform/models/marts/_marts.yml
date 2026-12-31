@@ -1,0 +1,584 @@
+version: 2
+
+models:
+  # ------------------------------------------------------------------ dimensions
+  - name: dim_asset
+    description: "One row per machine, plus the row DESCONOCIDO for work that could not be linked to a machine."
+    columns:
+      - name: asset_id
+        description: "Asset code: two letters of the class, a hyphen and two digits (PH-07)."
+        data_tests: [unique, not_null]
+      - name: asset_name
+        description: "Name of the machine as written in the asset register."
+      - name: class_id
+        description: "Machine class (PH = hydraulic press, IN = injection moulding machine...)."
+      - name: class_name_es
+        description: "Class name in Spanish."
+      - name: class_name_en
+        description: "Class name in English."
+      - name: area_id
+        description: "Production area the machine belongs to."
+      - name: area_name_es
+        description: "Area name in Spanish."
+      - name: area_name_en
+        description: "Area name in English."
+      - name: line
+        description: "Production line inside the area."
+      - name: manufacturer
+        description: "Manufacturer."
+      - name: model
+        description: "Model."
+      - name: install_date
+        description: "Date the machine was installed. A machine has no scheduled hours before this date."
+      - name: retire_date
+        description: "Date the machine was retired; empty while it is in service."
+      - name: is_active
+        description: "True while the machine is in service."
+      - name: criticality
+        description: "A = stops the plant, B = stops a line, C = has a backup. ND when the register leaves it empty."
+      - name: downtime_cost_per_hour
+        description: "Contribution margin lost per hour of unplanned stop in scheduled time (COP)."
+  - name: dim_date
+    description: "One row per calendar day. The date of an event is its production date: the night shift belongs to the day it starts."
+    columns:
+      - name: date_day
+        description: "Calendar date."
+        data_tests: [unique, not_null]
+      - name: year_number
+        description: "Year."
+      - name: quarter_number
+        description: "Quarter (1 to 4)."
+      - name: month_number
+        description: "Month (1 to 12)."
+      - name: month_name_es
+        description: "Month name in Spanish."
+      - name: year_month
+        description: "Year and month as a number (202503), handy to sort month labels."
+      - name: month_start
+        description: "First day of the month."
+      - name: iso_week
+        description: "ISO week number."
+      - name: week_start
+        description: "Monday of the week."
+      - name: day_of_week
+        description: "1 = Monday ... 7 = Sunday."
+      - name: day_name_es
+        description: "Day name in Spanish."
+      - name: is_sunday
+        description: "True on Sundays (no regular production, maintenance works overtime)."
+      - name: is_holiday
+        description: "True on Colombian public holidays."
+      - name: holiday_name
+        description: "Name of the holiday."
+      - name: is_production_day
+        description: "True when at least one area had a scheduled shift."
+  - name: dim_shift
+    description: "The three shifts."
+    columns:
+      - name: shift_id
+        description: "T1 (06-14), T2 (14-22) or T3 (22-06)."
+        data_tests: [unique, not_null]
+  - name: dim_component
+    description: "Components, grouped by system. SIN_CLASIFICAR = corrective order whose component could not be identified; NO_APLICA = work without a component (preventive, predictive, improvements)."
+    columns:
+      - name: component_id
+        description: "Component code."
+        data_tests: [unique, not_null]
+      - name: system_id
+        description: "System: HID hydraulic, MEC mechanical, ELE electrical, CTL control, NEU pneumatic, TER thermal."
+      - name: specialty
+        description: "Trade that repairs it: MEC, ELE or INS (instrumentation)."
+  - name: dim_failure_mode
+    description: "Failure modes, plus SIN_CLASIFICAR and NO_APLICA."
+    columns:
+      - name: failure_mode_id
+        description: "Failure mode code."
+        data_tests: [unique, not_null]
+  - name: dim_order_type
+    description: "Work order types."
+    columns:
+      - name: order_type
+        description: "Order type code."
+        data_tests: [unique, not_null]
+      - name: work_group
+        description: "REACTIVO (breakdowns and corrective work), PROACTIVO (planned corrective, preventive, predictive) or MEJORA."
+      - name: is_corrective
+        description: "True for the three corrective types."
+      - name: is_planned
+        description: "True when the work is scheduled in advance."
+  - name: dim_technician
+    description: "Technicians, plus DESCONOCIDO (name not recognised) and SIN_ASIGNAR (order without technician)."
+    columns:
+      - name: technician_id
+        description: "Technician code."
+        data_tests: [unique, not_null]
+      - name: crew
+        description: "Rotating crew A, B or C, or DAY for day staff."
+  - name: dim_part
+    description: "Spare parts."
+    columns:
+      - name: part_code
+        description: "Spare-part code."
+        data_tests: [unique, not_null]
+      - name: part_family
+        description: "First three letters of the code (HID, MEC, ELE, CTL, NEU, TER, COM, LUB, EST, PMK)."
+      - name: lead_time_days
+        description: "Supplier lead time in days."
+      - name: is_imported
+        description: "True for imported parts."
+  - name: dim_pm_plan
+    description: "Preventive plans."
+    columns:
+      - name: plan_code
+        description: "INSP, MENS, TRIM or ANUAL."
+        data_tests: [unique, not_null]
+      - name: tolerance_days
+        description: "Days after the scheduled date within which the job still counts as on time."
+
+  # ------------------------------------------------------------------ facts
+  - name: fct_work_orders
+    description: "Grain: one row per work order. Times in hours, money in COP."
+    columns:
+      - name: order_number
+        description: "Work order number."
+        data_tests: [unique, not_null]
+      - name: asset_id
+        description: "Machine. DESCONOCIDO when the order does not identify one."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_asset'), field: asset_id}
+      - name: date_day
+        description: "Production date of the event: report time for corrective work, start time for the rest, creation time if never started."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_day}
+      - name: shift_id
+        description: "Shift of the event."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_shift'), field: shift_id}
+      - name: order_type
+        description: "Order type after rule R11 (breakdowns filed as preventive are corrected)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_order_type'), field: order_type}
+      - name: component_id
+        description: "Component: recorded, inferred from the description, SIN_CLASIFICAR or NO_APLICA."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_component'), field: component_id}
+      - name: failure_mode_id
+        description: "Failure mode: recorded, inferred, SIN_CLASIFICAR or NO_APLICA."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_failure_mode'), field: failure_mode_id}
+      - name: technician_id
+        description: "Technician in charge."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_technician'), field: technician_id}
+      - name: plan_code
+        description: "Preventive plan or predictive route of the order; empty for other work."
+      - name: priority
+        description: "1 emergency, 2 high, 3 medium, 4 low."
+      - name: status
+        description: "CERRADA, ABIERTA, EN_ESPERA_REPUESTO or CANCELADA."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['CERRADA', 'ABIERTA', 'EN_ESPERA_REPUESTO', 'CANCELADA']
+      - name: machine_stopped
+        description: "True when the job needed the machine stopped."
+      - name: is_corrective
+        description: "True for corrective work of any kind."
+      - name: is_failure
+        description: "True for a breakdown: emergency corrective work that stopped the machine. This is the event counted by MTBF."
+      - name: created_at
+        description: "When the order was created."
+      - name: reported_at
+        description: "When the fault was reported (corrective work)."
+      - name: scheduled_date
+        description: "Date the job was scheduled for (planned work)."
+      - name: started_at
+        description: "Start of the work (after rule R06)."
+      - name: finished_at
+        description: "End of the work (after rules R06, R07 and R08)."
+      - name: response_hours
+        description: "Report to start of the work (corrective work)."
+        data_tests: [not_negative]
+      - name: repair_hours
+        description: "Start to finish of the work on the clock. Its mean over breakdowns is the MTTR."
+        data_tests: [not_negative]
+      - name: handson_hours
+        description: "Labour hours divided by the number of technicians: time actually spent working."
+      - name: wait_hours
+        description: "Repair hours that were not hands-on work (waiting for parts, a specialist or the next working day)."
+        data_tests: [not_negative]
+      - name: downtime_clock_hours
+        description: "Report to finish on the clock, breakdowns only."
+      - name: unplanned_downtime_hours
+        description: "Hours of scheduled production lost to the breakdown."
+        data_tests: [not_negative]
+      - name: planned_downtime_hours
+        description: "Hours of scheduled production used by planned work."
+        data_tests: [not_negative]
+      - name: n_technicians
+        description: "Technicians on the job."
+      - name: labour_hours
+        description: "Labour hours booked on the order."
+        data_tests: [not_negative]
+      - name: labour_cost
+        description: "Labour cost."
+        data_tests: [not_negative]
+      - name: parts_cost
+        description: "Spare parts issued to the order, net of returns."
+        data_tests: [not_negative]
+      - name: external_cost
+        description: "External services."
+        data_tests: [not_negative]
+      - name: maintenance_cost
+        description: "Labour + parts + external services."
+      - name: downtime_cost
+        description: "Unplanned downtime hours x downtime cost per hour of the machine."
+        data_tests: [not_negative]
+      - name: days_since_same_failure
+        description: "Days since the previous breakdown of the same component on the same machine was repaired."
+      - name: is_repeat_failure
+        description: "True when the same component of the same machine had failed in the previous 7 days."
+      - name: component_source
+        description: "REGISTRADO, INFERIDO, SIN_CLASIFICAR or NO_APLICA."
+      - name: failure_mode_source
+        description: "REGISTRADO, INFERIDO, SIN_CLASIFICAR or NO_APLICA."
+      - name: finish_source
+        description: "REGISTRADO, IMPUTADO_PARO, IMPUTADO_HORAS or SIN_FECHA."
+      - name: asset_match
+        description: "How the machine was identified: EXACTO, FORMATO, ALIAS or NO_RESUELTO."
+      - name: is_type_reclassified
+        description: "True when rule R11 changed the order type."
+      - name: is_dates_swapped
+        description: "True when rule R06 swapped start and finish."
+      - name: is_finish_year_fixed
+        description: "True when rule R07 corrected the year of the finish date."
+      - name: is_finish_imputed
+        description: "True when rule R08 estimated the finish date."
+      - name: description
+        description: "Free text written by the technician."
+  - name: fct_asset_shift
+    description: "Grain: one row per machine and scheduled production shift. Source of availability and of the operating hours used by MTBF."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, date_day, shift_id]
+      - expression_is_true:
+          arguments:
+            expression: "abs(scheduled_hours - unplanned_down_hours - planned_down_hours - operating_hours) < 0.000001"
+    columns:
+      - name: asset_id
+        description: "Machine."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_asset'), field: asset_id}
+      - name: date_day
+        description: "Production date of the shift."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_day}
+      - name: shift_id
+        description: "Shift."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_shift'), field: shift_id}
+      - name: scheduled_hours
+        description: "Hours the machine was scheduled to produce (8 per shift)."
+      - name: unplanned_down_hours
+        description: "Hours lost to breakdowns."
+        data_tests: [not_negative]
+      - name: planned_down_hours
+        description: "Hours used by planned maintenance."
+        data_tests: [not_negative]
+      - name: operating_hours
+        description: "Scheduled hours minus maintenance downtime."
+        data_tests: [not_negative]
+  - name: fct_parts_usage
+    description: "Grain: one row per work order and spare part, net of returns. Issues without a valid order keep one row per line."
+    columns:
+      - name: usage_id
+        description: "Technical key of the row."
+        data_tests: [unique, not_null]
+      - name: order_number
+        description: "Work order; empty when the issue has none."
+      - name: order_match
+        description: "OK, ORDEN_NO_EXISTE or SIN_ORDEN."
+      - name: asset_id
+        description: "Machine of the order; DESCONOCIDO when there is no valid order."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_asset'), field: asset_id}
+      - name: part_code
+        description: "Spare part."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_part'), field: part_code}
+      - name: date_day
+        description: "Date of the (first) issue."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_day}
+      - name: quantity
+        description: "Units used, net of returns."
+      - name: unit_cost
+        description: "Unit cost at the time of the issue."
+      - name: line_cost
+        description: "Quantity x unit cost."
+  - name: fct_production_stops
+    description: "Grain: one row per stop logged by production, all causes. Used to split lost time by cause and to reconcile production with maintenance."
+    columns:
+      - name: stop_id
+        description: "Stop number in the production log."
+        data_tests: [unique, not_null]
+      - name: asset_id
+        description: "Machine."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_asset'), field: asset_id}
+      - name: date_day
+        description: "Production date of the start of the stop."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_day}
+      - name: shift_id
+        description: "Shift in which the stop started."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_shift'), field: shift_id}
+      - name: stop_hours
+        description: "Length of the stop."
+      - name: cause_name
+        description: "Cause chosen by the operator."
+      - name: cause_group
+        description: "MANTENIMIENTO, OPERACION or OTROS."
+      - name: is_maintenance_cause
+        description: "True when the cause belongs to maintenance."
+      - name: matched_order_number
+        description: "Work order that explains the stop, when one was found."
+  - name: fct_pm_compliance
+    description: "Grain: one row per preventive job that was due."
+    columns:
+      - name: order_number
+        description: "Work order of the preventive job."
+        data_tests: [unique, not_null]
+      - name: asset_id
+        description: "Machine."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_asset'), field: asset_id}
+      - name: plan_code
+        description: "Preventive plan."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_pm_plan'), field: plan_code}
+      - name: date_day
+        description: "Date the job was due."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_day}
+      - name: executed_date
+        description: "Date the job was done."
+      - name: days_late
+        description: "Days between the due date and the execution."
+      - name: outcome
+        description: "A_TIEMPO, TARDE, OMITIDO or PENDIENTE."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['A_TIEMPO', 'TARDE', 'OMITIDO', 'PENDIENTE']
+
+  # ------------------------------------------------------------------ reporting tables
+  - name: kpi_asset_month
+    description: "Grain: one row per machine and month, with the components of every indicator and the ratios."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, month_start]
+    columns:
+      - name: asset_id
+        description: "Machine."
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_asset'), field: asset_id}
+      - name: month_start
+        description: "First day of the month."
+      - name: scheduled_hours
+        description: "Scheduled production hours."
+      - name: unplanned_down_hours
+        description: "Hours lost to breakdowns."
+      - name: planned_down_hours
+        description: "Hours used by planned maintenance."
+      - name: operating_hours
+        description: "Scheduled hours minus maintenance downtime."
+      - name: work_orders
+        description: "Work orders of the month (cancelled ones excluded)."
+      - name: failures
+        description: "Breakdowns."
+      - name: repeat_failures
+        description: "Breakdowns that repeat the same component within 7 days."
+      - name: failures_with_repair_time
+        description: "Breakdowns with a known repair time (denominator of MTTR)."
+      - name: failure_repair_hours
+        description: "Repair hours of the breakdowns (numerator of MTTR)."
+      - name: failure_response_hours
+        description: "Response hours of the breakdowns."
+      - name: failure_wait_hours
+        description: "Hours of the repairs that were not hands-on work."
+      - name: failure_clock_hours
+        description: "Report-to-finish hours of the breakdowns on the clock."
+      - name: labour_hours
+        description: "Labour hours booked."
+      - name: reactive_labour_hours
+        description: "Labour hours of emergency and corrective work."
+      - name: labour_cost
+        description: "Labour cost."
+      - name: parts_cost
+        description: "Spare parts, including issues without a valid order (those sit on the machine DESCONOCIDO)."
+      - name: external_cost
+        description: "External services."
+      - name: maintenance_cost
+        description: "Labour + parts + external services."
+      - name: downtime_cost
+        description: "Production lost to breakdowns."
+      - name: mtbf_hours
+        description: "Operating hours / breakdowns. Empty when the machine had no breakdown in the month."
+      - name: mttr_hours
+        description: "Repair hours / breakdowns with repair time."
+      - name: availability
+        description: "Operating hours / scheduled hours (0 to 1)."
+        data_tests:
+          - between:
+              arguments: {min_value: 0, max_value: 1}
+  - name: kpi_asset_component
+    description: "Grain: one row per machine and component with corrective work. Behind the Pareto and bad-actor views."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, component_id]
+    columns:
+      - name: asset_id
+        description: "Machine."
+      - name: component_id
+        description: "Component."
+      - name: corrective_orders
+        description: "Corrective orders of any kind."
+      - name: failures
+        description: "Breakdowns."
+      - name: repeat_failures
+        description: "Breakdowns that repeat within 7 days."
+      - name: unplanned_downtime_hours
+        description: "Scheduled production hours lost."
+      - name: failure_repair_hours
+        description: "Repair hours of the breakdowns."
+      - name: failure_wait_hours
+        description: "Hours of the repairs that were not hands-on work."
+      - name: maintenance_cost
+        description: "Labour + parts + external services."
+      - name: downtime_cost
+        description: "Production lost to breakdowns."
+      - name: total_cost
+        description: "Maintenance cost + downtime cost."
+  - name: kpi_pm_compliance_month
+    description: "Grain: one row per area, preventive plan and month in which the work was due."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [area_id, plan_code, month_start]
+    columns:
+      - name: area_id
+        description: "Production area."
+      - name: plan_code
+        description: "Preventive plan."
+      - name: month_start
+        description: "Month in which the work was due."
+      - name: jobs_due
+        description: "Preventive jobs due."
+      - name: jobs_on_time
+        description: "Done within the tolerance."
+      - name: jobs_late
+        description: "Done after the tolerance."
+      - name: jobs_skipped
+        description: "Cancelled, never done."
+      - name: jobs_pending
+        description: "Not done yet at the export date."
+      - name: compliance
+        description: "Jobs on time / jobs due without the pending ones (0 to 1)."
+        data_tests:
+          - between:
+              arguments: {min_value: 0, max_value: 1}
+  - name: kpi_backlog_week
+    description: "Grain: one row per week and kind of work: orders that should already be done at the end of the week."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [week_start, work_group]
+    columns:
+      - name: week_start
+        description: "Monday of the week."
+      - name: work_group
+        description: "REACTIVO, PROACTIVO or MEJORA."
+      - name: open_orders
+        description: "Orders open at the end of the week."
+      - name: average_age_days
+        description: "Mean age of those orders in days."
+      - name: open_orders_over_30_days
+        description: "Orders open for more than 30 days."
+
+  # ------------------------------------------------------------------ data quality
+  - name: dq_rule_results
+    description: "One row per data-quality rule with the rows checked, affected, repaired and unresolved."
+    columns:
+      - name: rule_id
+        description: "Rule code (R01 to R21)."
+        data_tests: [unique, not_null]
+      - name: source_name
+        description: "Source the rule applies to."
+      - name: rule_name
+        description: "What the rule detects."
+      - name: action_taken
+        description: "What the pipeline does about it."
+      - name: rows_checked
+        description: "Rows the rule looked at."
+      - name: rows_affected
+        description: "Rows with the problem."
+      - name: rows_fixed
+        description: "Rows repaired."
+      - name: rows_unresolved
+        description: "Rows with the problem that could not be repaired."
+        data_tests: [not_negative]
+      - name: share_affected
+        description: "Rows affected / rows checked."
+  - name: dq_kpi_impact
+    description: "Plant indicators computed without the cleaning (naive) and with it, to show what the dirty data would have cost."
+    columns:
+      - name: metric_id
+        description: "Indicator code."
+        data_tests: [unique, not_null]
+      - name: metric_name
+        description: "Indicator name."
+      - name: unit
+        description: "Unit."
+      - name: naive_value
+        description: "Value read straight from the exports."
+      - name: clean_value
+        description: "Value after the cleaning."
+      - name: naive_error_pct
+        description: "Error of the naive value relative to the clean one, in percent."

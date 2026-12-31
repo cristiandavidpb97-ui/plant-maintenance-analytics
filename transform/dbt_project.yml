@@ -1,0 +1,35 @@
+name: pma
+version: "1.0.0"
+config-version: 2
+profile: pma
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  repeat_failure_days: 7          # a failure of the same component within this window counts as a repeat
+  stop_match_minutes: 30          # tolerance to pair a production stop with a work order
+  wrong_year_threshold_days: 300  # a job longer than this is checked for a mistyped year
+
+models:
+  pma:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  pma:
+    +schema: ref

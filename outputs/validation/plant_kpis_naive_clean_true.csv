@@ -1,0 +1,9 @@
+metric_id,sort_order,metric_name,unit,naive_value,clean_value,true_value,naive_error_pct,clean_error_pct
+work_orders,1,Órdenes de trabajo,órdenes,17963,17750,17750,1.2,0
+failures,2,Fallas con paro de máquina,fallas,4157,4193,4193,-0.8585738135,0
+mttr_hours,3,MTTR (tiempo medio de reparación),h,41.64190166,5.363894521,5.375769919,674.6220967,-0.2209059867
+unplanned_downtime_hours,4,Horas de paro no programado,h,178795.0667,22002.23056,22338.7682,700.3801511,-1.506518361
+mtbf_hours,5,MTBF (tiempo medio entre fallas),h,241.6427552,275.5466644,275.4582983,-12.27610253,0.03207966798
+availability,6,Disponibilidad,%,84.89018319,97.63908209,97.60776984,-13.02927694,0.03207966798
+maintenance_cost,7,Costo de mantenimiento,COP,5734180087,5642912633,5639535933,1.678225924,0.05987549401
+pm_compliance,8,Cumplimiento del preventivo,%,,82.83547794,82.83547794,,0

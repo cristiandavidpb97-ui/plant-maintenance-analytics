@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+data/warehouse/
+transform/target/
+transform/logs/
+transform/dbt_packages/
+transform/.user.yml
+logs/
+.DS_Store
+# Power BI Desktop: local settings and the data cache of the project (powerbi/mantenimiento_planta.*)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

@@ -1,0 +1,10 @@
+trade,shift_name,failures,median_response_min,mean_hours_lost,vs_morning_pct,hours_lost,downtime_cost_mcop
+Eléctrica,Mañana,330,23.0,4.01,0.0,1324.0,1466.0
+Eléctrica,Tarde,327,23.0,4.52,13.0,1479.0,1477.0
+Eléctrica,Noche,206,38.0,4.93,23.0,1015.0,1528.0
+Instrumentación,Mañana,402,24.0,3.93,0.0,1579.0,1768.0
+Instrumentación,Tarde,387,31.0,7.26,85.0,2810.0,3565.0
+Instrumentación,Noche,193,63.0,6.87,75.0,1327.0,1993.0
+Mecánica,Mañana,861,23.0,5.65,0.0,4867.0,5278.0
+Mecánica,Tarde,890,21.0,4.66,-18.0,4144.0,4920.0
+Mecánica,Noche,552,39.0,5.51,-2.0,3044.0,3647.0

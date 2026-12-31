@@ -1,0 +1,13 @@
+component,system_id,failures,repeat_failures,repeat_pct,median_days_between
+Mangueras y racores,HID,359,110.0,30.6,32.0
+Sensores y finales de carrera,CTL,636,39.0,6.1,66.0
+"Contactores, relés y protecciones",ELE,454,27.0,5.9,84.0
+Válvulas hidráulicas,HID,191,10.0,5.2,72.0
+"Herramental, troquel o molde",MEC,494,25.0,5.1,47.0
+Servomotores y drives,CTL,67,3.0,4.5,106.0
+PLC y módulos,CTL,193,8.0,4.1,116.0
+HMI y comunicaciones,CTL,51,2.0,3.9,121.0
+"Intercambiador, bombas y tuberías",TER,62,2.0,3.2,144.0
+Cilindros y válvulas neumáticas,NEU,125,3.0,2.4,82.0
+Circuito de refrigeración,TER,85,2.0,2.4,127.0
+Sistema de lubricación,MEC,99,2.0,2.0,134.0

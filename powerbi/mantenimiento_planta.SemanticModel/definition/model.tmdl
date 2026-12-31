@@ -1,0 +1,30 @@
+model Model
+	culture: es-CO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["CarpetaDatos", "dim_date", "dim_asset", "dim_shift", "dim_component", "dim_failure_mode", "dim_order_type", "dim_technician", "dim_part", "dim_pm_plan", "fct_work_orders", "fct_asset_shift", "fct_parts_usage", "fct_production_stops", "fct_pm_compliance", "kpi_backlog_week", "dq_rule_results", "dq_validation"]
+
+ref table dim_date
+ref table dim_asset
+ref table dim_shift
+ref table dim_component
+ref table dim_failure_mode
+ref table dim_order_type
+ref table dim_technician
+ref table dim_part
+ref table dim_pm_plan
+ref table fct_work_orders
+ref table fct_asset_shift
+ref table fct_parts_usage
+ref table fct_production_stops
+ref table fct_pm_compliance
+ref table kpi_backlog_week
+ref table dq_rule_results
+ref table dq_validation
+ref table Medidas

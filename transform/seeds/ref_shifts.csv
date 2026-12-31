@@ -1,0 +1,4 @@
+shift_id,shift_name_es,shift_name_en,start_time,end_time,sort_order
+T1,Mañana,Morning,06:00,14:00,1
+T2,Tarde,Afternoon,14:00,22:00,2
+T3,Noche,Night,22:00,06:00,3

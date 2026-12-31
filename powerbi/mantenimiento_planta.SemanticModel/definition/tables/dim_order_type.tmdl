@@ -1,0 +1,86 @@
+table dim_order_type
+	lineageTag: 185490de-df4d-514c-b468-d23cc5c57ccd
+
+	column order_type
+		dataType: string
+		lineageTag: 576f7f3e-f43a-59a2-a036-8ed8a71392c6
+		summarizeBy: none
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_type_name_es
+		dataType: string
+		lineageTag: 7fd0a959-765a-50fe-b81b-b235a69565ac
+		summarizeBy: none
+		sourceColumn: order_type_name_es
+		sortByColumn: sort_order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_type_name_en
+		dataType: string
+		lineageTag: 33c37c95-ffdf-5ca6-bde3-16b734f3770a
+		summarizeBy: none
+		sourceColumn: order_type_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column work_group
+		dataType: string
+		lineageTag: edb08d4c-27be-587f-8e3b-4186efd2a28c
+		summarizeBy: none
+		sourceColumn: work_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_corrective
+		dataType: boolean
+		lineageTag: a4968025-3622-5fd6-bb75-0c02dc91dc07
+		summarizeBy: none
+		sourceColumn: is_corrective
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_planned
+		dataType: boolean
+		lineageTag: 270bf4da-8064-5809-bd51-71f412a0174a
+		summarizeBy: none
+		sourceColumn: is_planned
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: cdb11bb0-a1c5-5877-a29b-9c2ad4b300e7
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	partition dim_order_type = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\dim_order_type.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"order_type", type text},
+				            {"order_type_name_es", type text},
+				            {"order_type_name_en", type text},
+				            {"work_group", type text},
+				            {"is_corrective", type logical},
+				            {"is_planned", type logical},
+				            {"sort_order", Int64.Type}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

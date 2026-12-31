@@ -1,0 +1,7 @@
+# What the Streamlit app needs (it reads the CSV files of exports/powerbi, no database).
+pandas>=2.2.2
+numpy>=2.0
+pyyaml>=6.0
+streamlit>=1.49
+plotly>=5.18
+matplotlib>=3.9

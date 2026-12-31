@@ -1,0 +1,105 @@
+table dq_rule_results
+	lineageTag: e50c8975-92cd-53c5-a615-60e2488f2aeb
+
+	column rule_id
+		dataType: string
+		lineageTag: bf8870ae-93fa-5af8-9acc-7960eb2a08d0
+		summarizeBy: none
+		sourceColumn: rule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_name
+		dataType: string
+		lineageTag: dd89e275-37fe-5ffa-ad2c-7bcb8d079eab
+		summarizeBy: none
+		sourceColumn: source_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_name
+		dataType: string
+		lineageTag: 77101181-1d9f-527f-b71d-d63151589bff
+		summarizeBy: none
+		sourceColumn: rule_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column action_taken
+		dataType: string
+		lineageTag: 12ba4c6f-84ce-59c1-9d96-60d1330a0f5e
+		summarizeBy: none
+		sourceColumn: action_taken
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_checked
+		dataType: int64
+		formatString: 0
+		lineageTag: fadca6ac-b8fc-5f79-a673-1418a5dc2826
+		summarizeBy: sum
+		sourceColumn: rows_checked
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_affected
+		dataType: int64
+		formatString: 0
+		lineageTag: 31890919-f0a1-5a37-8a37-9e49e64fa01a
+		summarizeBy: sum
+		sourceColumn: rows_affected
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_fixed
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b85143a-c664-5ff2-959a-c61e53f37d89
+		summarizeBy: sum
+		sourceColumn: rows_fixed
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_unresolved
+		dataType: int64
+		formatString: 0
+		lineageTag: 04b13016-32c2-5ef6-b485-07a1f4476eff
+		summarizeBy: sum
+		sourceColumn: rows_unresolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_affected
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0d7017fd-b714-5a77-9261-f4c8b1edae3b
+		summarizeBy: sum
+		sourceColumn: share_affected
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_rule_results = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\dq_rule_results.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"rule_id", type text},
+				            {"source_name", type text},
+				            {"rule_name", type text},
+				            {"action_taken", type text},
+				            {"rows_checked", Int64.Type},
+				            {"rows_affected", Int64.Type},
+				            {"rows_fixed", Int64.Type},
+				            {"rows_unresolved", Int64.Type},
+				            {"share_affected", type number}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

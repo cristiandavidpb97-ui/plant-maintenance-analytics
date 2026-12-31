@@ -1,0 +1,170 @@
+table dim_asset
+	lineageTag: 5e724498-def4-5ac1-a8d3-9599b39ab1a8
+
+	column asset_id
+		dataType: string
+		lineageTag: 10da9485-59ce-5e9e-998d-453b26809a17
+		summarizeBy: none
+		sourceColumn: asset_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_name
+		dataType: string
+		lineageTag: 188a16ff-9940-567f-919a-8bce64b5e881
+		summarizeBy: none
+		sourceColumn: asset_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_id
+		dataType: string
+		lineageTag: 20d08d8c-7f8d-5a65-bb50-5a2253e33813
+		summarizeBy: none
+		sourceColumn: class_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_name_es
+		dataType: string
+		lineageTag: 7509ebf9-0ebe-5758-97e0-1241d68563ef
+		summarizeBy: none
+		sourceColumn: class_name_es
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_name_en
+		dataType: string
+		lineageTag: e5dbbf37-f8b4-5c3f-a846-c1777e4bcdc1
+		summarizeBy: none
+		sourceColumn: class_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_id
+		dataType: string
+		lineageTag: 05c005e1-5380-59d4-870a-80ab563cd103
+		summarizeBy: none
+		sourceColumn: area_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_name_es
+		dataType: string
+		lineageTag: f962cf81-a031-558d-94f3-d3558b86fbe1
+		summarizeBy: none
+		sourceColumn: area_name_es
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_name_en
+		dataType: string
+		lineageTag: 156e9136-edd8-5de7-ab17-891b27564bfc
+		summarizeBy: none
+		sourceColumn: area_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column line
+		dataType: string
+		lineageTag: 7976b52f-061b-5bec-b6f0-554916f6abd6
+		summarizeBy: none
+		sourceColumn: line
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturer
+		dataType: string
+		lineageTag: 1e0961ac-8c94-53c8-9ed5-043b9f8d85ae
+		summarizeBy: none
+		sourceColumn: manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: 5bfa26f7-8e8c-5894-8fe7-feb2600e4cbb
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column install_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6b1901d9-1380-5a63-9c73-cf909da33642
+		summarizeBy: none
+		sourceColumn: install_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column retire_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f80fef2e-d511-50ef-8c0f-fb6ac135a756
+		summarizeBy: none
+		sourceColumn: retire_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_active
+		dataType: boolean
+		lineageTag: 3a8b64e8-e55b-593a-9481-11d04b04bcdf
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column criticality
+		dataType: string
+		lineageTag: 082e5da4-db09-5e30-be10-85a8e79e1f59
+		summarizeBy: none
+		sourceColumn: criticality
+
+		annotation SummarizationSetBy = Automatic
+
+	column downtime_cost_per_hour
+		dataType: decimal
+		formatString: #,0
+		lineageTag: f72c9407-cfcf-54b0-9505-89a6add4ee63
+		summarizeBy: none
+		sourceColumn: downtime_cost_per_hour
+
+		annotation SummarizationSetBy = User
+
+	partition dim_asset = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\dim_asset.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"asset_id", type text},
+				            {"asset_name", type text},
+				            {"class_id", type text},
+				            {"class_name_es", type text},
+				            {"class_name_en", type text},
+				            {"area_id", type text},
+				            {"area_name_es", type text},
+				            {"area_name_en", type text},
+				            {"line", type text},
+				            {"manufacturer", type text},
+				            {"model", type text},
+				            {"install_date", type date},
+				            {"retire_date", type date},
+				            {"is_active", type logical},
+				            {"criticality", type text},
+				            {"downtime_cost_per_hour", Currency.Type}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

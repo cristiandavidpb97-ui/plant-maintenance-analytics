@@ -1,0 +1,4 @@
+expression CarpetaDatos = "C:\datos\plant-maintenance-analytics\exports\powerbi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 074cfea5-8c09-507c-9d50-00ca7786d07b
+
+	annotation PBI_ResultType = Text

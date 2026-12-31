@@ -1,0 +1,55 @@
+table dim_technician
+	lineageTag: 33ac60af-6aaa-5d2c-b6bc-b8ddd38f373c
+
+	column technician_id
+		dataType: string
+		lineageTag: dfadfc0e-39ff-5bac-8239-049c8e2f3422
+		summarizeBy: none
+		sourceColumn: technician_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column technician_name
+		dataType: string
+		lineageTag: 7b7f13da-392b-51a9-bb5c-5d4648210a0d
+		summarizeBy: none
+		sourceColumn: technician_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column specialty
+		dataType: string
+		lineageTag: 1ec463d8-2134-5a2f-89b1-0aabd7368f74
+		summarizeBy: none
+		sourceColumn: specialty
+
+		annotation SummarizationSetBy = Automatic
+
+	column crew
+		dataType: string
+		lineageTag: 5ab65be1-9d20-5561-bd65-8ce812e42a4f
+		summarizeBy: none
+		sourceColumn: crew
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_technician = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\dim_technician.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"technician_id", type text},
+				            {"technician_name", type text},
+				            {"specialty", type text},
+				            {"crew", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

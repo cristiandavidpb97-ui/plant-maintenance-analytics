@@ -1,0 +1,115 @@
+table fct_parts_usage
+	lineageTag: 9c794f68-6f27-52bc-92f3-8cfa8c63f082
+
+	column usage_id
+		dataType: string
+		lineageTag: 593a867c-cd33-58b0-9a7d-a3c88b2941fb
+		summarizeBy: none
+		sourceColumn: usage_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_number
+		dataType: string
+		lineageTag: 99adc18b-91c1-50e6-859b-f7f2ff33f8ae
+		summarizeBy: none
+		sourceColumn: order_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_match
+		dataType: string
+		lineageTag: ceeb9719-c3d6-551f-a95c-b4c639826618
+		summarizeBy: none
+		sourceColumn: order_match
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_id
+		dataType: string
+		isHidden
+		lineageTag: 4afda538-35bb-51c8-8b2d-50254a557bad
+		summarizeBy: none
+		sourceColumn: asset_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_code
+		dataType: string
+		isHidden
+		lineageTag: 4a331539-99fd-56e7-a1c1-0c67663229e8
+		summarizeBy: none
+		sourceColumn: part_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_day
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 9f1f6171-4544-563c-8915-7a34bd15ef32
+		summarizeBy: none
+		sourceColumn: date_day
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column quantity
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 69403892-a135-5ba2-9d07-c698801e478a
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: decimal
+		formatString: #,0
+		lineageTag: 9b286f2a-fb7c-5d40-bda1-09943a6a2c25
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_cost
+		dataType: decimal
+		formatString: #,0
+		lineageTag: f93dae76-06f4-5b82-8418-1d5a74113fc1
+		summarizeBy: sum
+		sourceColumn: line_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_parts_usage = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\fct_parts_usage.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"usage_id", type text},
+				            {"order_number", type text},
+				            {"order_match", type text},
+				            {"asset_id", type text},
+				            {"part_code", type text},
+				            {"date_day", type date},
+				            {"quantity", type number},
+				            {"unit_cost", Currency.Type},
+				            {"line_cost", Currency.Type}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

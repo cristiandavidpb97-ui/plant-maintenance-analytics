@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: base_cmms__ordenes_2024
+    description: "Work orders of 2024 (old CMMS layout) renamed to the common columns. The export footer is dropped here (rule R01)."
+  - name: base_cmms__ordenes_2025
+    description: "Work orders of 2025 (new CMMS layout) renamed to the common columns."
+  - name: base_cmms__ordenes_2026
+    description: "Work orders of 2026 (new CMMS layout plus shift) renamed to the common columns."
+  - name: stg_cmms__work_orders
+    description: "The three yearly exports stacked, typed and decoded. One row per row of the files: duplicates are still here."
+    columns:
+      - name: order_number
+        description: "Work order number, format OT-YYYY-000000."
+        data_tests: [not_null]
+      - name: order_type_logged
+        description: "Order type as logged in the CMMS, decoded to a single code set."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['CORRECTIVO_EMERGENCIA', 'CORRECTIVO', 'CORRECTIVO_PROGRAMADO', 'PREVENTIVO', 'PREDICTIVO', 'MEJORA']
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['CERRADA', 'ABIERTA', 'EN_ESPERA_REPUESTO', 'CANCELADA']
+      - name: created_at
+        data_tests: [not_null]
+      - name: priority
+        data_tests: [not_null]
+  - name: stg_cmms__assets
+    description: "Asset register, one row per asset code (rule R20 removes repeated machines)."
+    columns:
+      - name: asset_id
+        data_tests: [unique, not_null]
+      - name: install_date
+        data_tests: [not_null]
+      - name: downtime_cost_per_hour
+        data_tests: [not_null]
+  - name: stg_cmms__technicians
+    description: "Maintenance technicians."
+    columns:
+      - name: technician_id
+        data_tests: [unique, not_null]
+  - name: stg_erp__parts
+    description: "Spare-part master data."
+    columns:
+      - name: part_code
+        data_tests: [unique, not_null]
+  - name: stg_erp__parts_issues
+    description: "Warehouse issues and returns, one row per line of the export."
+    columns:
+      - name: issue_date
+        data_tests: [not_null]
+      - name: quantity
+        data_tests: [not_null]
+      - name: unit_cost
+        data_tests: [not_null]
+      - name: part_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_erp__parts')
+                field: part_code
+  - name: stg_prod__stops
+    description: "Production stop log, one row per line of the export."
+    columns:
+      - name: stop_id
+        data_tests: [not_null]
+      - name: asset_id
+        data_tests: [not_null]
+      - name: started_at
+        data_tests: [not_null]
+      - name: ended_at
+        data_tests: [not_null]
+  - name: stg_prod__shift_calendar
+    description: "Shift calendar: one row per area, date and shift, with a flag for scheduled production."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [area_id, date_day, shift_id]
+    columns:
+      - name: shift_start
+        data_tests: [not_null]
+      - name: shift_end
+        data_tests: [not_null]
+  - name: stg_prod__holidays
+    description: "Public holidays."
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]

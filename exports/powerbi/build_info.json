@@ -1,0 +1,13 @@
+{
+  "models": 40,
+  "tests": 184,
+  "seeds": 18,
+  "sources": 10,
+  "staging_models": 11,
+  "intermediate_models": 9,
+  "dimensions": 9,
+  "facts": 5,
+  "rules": 21,
+  "dbt_version": "1.12.7",
+  "adapter": "duckdb"
+}

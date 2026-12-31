@@ -1,0 +1,10 @@
+cause_group,cause_name,stops,stop_hours,share_of_hours_pct,mean_minutes_per_stop
+OPERACION,Cambio de referencia,24262,17601.0,27.3,44.0
+MANTENIMIENTO,Falla mecánica,1911,13137.0,20.4,412.0
+MANTENIMIENTO,Falla de instrumentación,938,9586.0,14.9,613.0
+MANTENIMIENTO,Falla eléctrica,841,6002.0,9.3,428.0
+MANTENIMIENTO,Mantenimiento programado,2363,5546.0,8.6,141.0
+OPERACION,Sin programa,1428,4517.0,7.0,190.0
+OPERACION,Falta de material,2461,3050.0,4.7,74.0
+OPERACION,Ajuste de calidad,7355,3037.0,4.7,25.0
+OTROS,Otros,212,1904.0,3.0,539.0

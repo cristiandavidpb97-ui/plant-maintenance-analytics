@@ -1,0 +1,66 @@
+table dim_pm_plan
+	lineageTag: cd429a71-64d4-5a1c-b974-f2a44729d9ef
+
+	column plan_code
+		dataType: string
+		lineageTag: b5512b74-20bd-582e-b1c1-fbe5c8e676a9
+		summarizeBy: none
+		sourceColumn: plan_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan_name_es
+		dataType: string
+		lineageTag: a0dfcdf8-55c4-50f5-b711-fcc90f403d00
+		summarizeBy: none
+		sourceColumn: plan_name_es
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan_name_en
+		dataType: string
+		lineageTag: 3a1df081-ec73-5deb-b420-b0a059b93fc5
+		summarizeBy: none
+		sourceColumn: plan_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column interval_days
+		dataType: int64
+		formatString: 0
+		lineageTag: cb83e1e6-7919-58f9-a4dd-569e01f7cb67
+		summarizeBy: none
+		sourceColumn: interval_days
+
+		annotation SummarizationSetBy = User
+
+	column tolerance_days
+		dataType: int64
+		formatString: 0
+		lineageTag: b7fd3ec1-5f2c-56d1-a621-ec6e5cc0a913
+		summarizeBy: none
+		sourceColumn: tolerance_days
+
+		annotation SummarizationSetBy = User
+
+	partition dim_pm_plan = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\dim_pm_plan.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"plan_code", type text},
+				            {"plan_name_es", type text},
+				            {"plan_name_en", type text},
+				            {"interval_days", Int64.Type},
+				            {"tolerance_days", Int64.Type}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

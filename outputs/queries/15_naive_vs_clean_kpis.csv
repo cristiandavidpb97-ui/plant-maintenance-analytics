@@ -1,0 +1,8 @@
+metric_name,unit,naive_value,clean_value,naive_error_pct
+Órdenes de trabajo,órdenes,17963.0,17750.0,1.2
+Fallas con paro de máquina,fallas,4157.0,4193.0,-0.9
+MTTR (tiempo medio de reparación),h,41.64,5.36,676.3
+Horas de paro no programado,h,178795.07,22002.23,712.6
+MTBF (tiempo medio entre fallas),h,241.64,275.55,-12.3
+Disponibilidad,%,84.89,97.64,-13.1
+Costo de mantenimiento,COP,5734180087.0,5642912633.0,1.6

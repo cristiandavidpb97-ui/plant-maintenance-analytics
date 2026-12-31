@@ -1,0 +1,22 @@
+rule_id,source_name,rule_name,action_taken,rows_checked,rows_affected,rows_fixed,rows_unresolved,share_affected
+R01,Órdenes de trabajo,Filas que no son órdenes,Se descarta el pie de página del reporte ('Total registros').,17964,1,1,0,5.6e-05
+R02,Órdenes de trabajo,Órdenes duplicadas,Se conserva una fila por orden: la cerrada y con fecha de fin tiene prioridad.,17963,213,213,0,0.011858
+R03,Órdenes de trabajo,Código de equipo con otro formato,"Se normaliza a XX-00 (mayúsculas, guion y dos dígitos).",17750,716,716,0,0.040338
+R04,Órdenes de trabajo,Equipo escrito por nombre,Se resuelve con la tabla de alias de equipos.,17750,153,153,0,0.00862
+R05,Órdenes de trabajo,Equipo no identificable,"La orden se conserva con equipo DESCONOCIDO: suma en costos, no en indicadores por equipo.",17750,73,0,73,0.004113
+R06,Órdenes de trabajo,Fechas de inicio y fin invertidas,Se intercambian.,17750,129,129,0,0.007268
+R07,Órdenes de trabajo,Fecha de fin con el año equivocado,Se resta un año cuando la duración supera 300 días y al corregir sigue siendo válida.,17750,60,60,0,0.00338
+R08,Órdenes de trabajo,Orden cerrada sin fecha de fin,Se imputa con el fin del paro de producción asociado o con inicio + horas hombre / técnicos.,17141,263,263,0,0.015343
+R09,Órdenes de trabajo,Correctivo sin componente,Se infiere por palabras clave de la descripción; si no hay coincidencia queda SIN_CLASIFICAR.,6671,758,689,69,0.113626
+R10,Órdenes de trabajo,Correctivo sin modo de falla,Se infiere por palabras clave de la descripción; si no hay coincidencia queda SIN_CLASIFICAR.,6671,758,691,67,0.113626
+R11,Órdenes de trabajo,Emergencia registrada como preventivo,Se reclasifica: un preventivo sin plan y con fecha de reporte es un correctivo.,17750,82,82,0,0.00462
+R12,Órdenes de trabajo,Nombre de técnico con variantes,Se resuelve con la tabla de alias de técnicos.,17143,3986,3986,0,0.232515
+R13,Órdenes de trabajo,Horas hombre en otro formato,"Se convierten a horas decimales ('2h30', '150 min', '2:30').",17750,1036,1036,0,0.058366
+R14,Consumo de repuestos,Líneas de repuestos duplicadas,"Se elimina la copia exacta (misma orden, repuesto, fecha y cantidad).",11555,199,199,0,0.017222
+R15,Consumo de repuestos,Devoluciones al almacén,Se netean contra la salida de la misma orden y repuesto.,11555,126,121,5,0.010904
+R16,Consumo de repuestos,Número de orden mal escrito,"Se normaliza (mayúsculas, guiones y seis dígitos).",11555,165,165,0,0.01428
+R17,Consumo de repuestos,Salida sin orden o con orden inexistente,"El costo se conserva como 'sin orden': suma en el total de la planta, no en un equipo.",11235,548,0,548,0.048776
+R18,Paros de producción,Paros duplicados,Se elimina la copia exacta.,42174,403,403,0,0.009556
+R19,Paros de producción,Paro de mantenimiento sin orden de trabajo,Se reporta en la conciliación entre producción y mantenimiento.,6053,28,0,28,0.004626
+R20,Equipos,Equipos duplicados o sin criticidad,Se conserva la primera fila de cada código; la criticidad vacía queda como ND.,76,6,3,3,0.078947
+R21,Órdenes de trabajo,Orden con paro de máquina sin registro en producción,Se reporta en la conciliación entre producción y mantenimiento.,6707,478,0,478,0.071269

@@ -1,0 +1,21 @@
+# Connection profiles. DuckDB is the default (a single local file, nothing to install).
+# The same models run on PostgreSQL:  dbt build --target postgres
+pma:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('PMA_DUCKDB_PATH', '../data/warehouse/pma.duckdb') }}"
+      schema: main
+      threads: 4
+      settings:
+        threads: 1      # DuckDB adds up in one thread, so floating-point sums are identical on every run
+    postgres:
+      type: postgres
+      host: "{{ env_var('PMA_PG_HOST', 'localhost') }}"
+      port: "{{ env_var('PMA_PG_PORT', '5432') | int }}"
+      user: "{{ env_var('PMA_PG_USER', 'pma') }}"
+      password: "{{ env_var('PMA_PG_PASSWORD', 'pma') }}"
+      dbname: "{{ env_var('PMA_PG_DB', 'pma') }}"
+      schema: public
+      threads: 4

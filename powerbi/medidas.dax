@@ -1,0 +1,181 @@
+// Medidas del modelo de mantenimiento.
+//
+// Cómo usar este archivo en Power BI Desktop
+//   1. Crea una tabla vacía para guardar las medidas: Inicio > Especificar datos > nombre "Medidas" > Cargar.
+//   2. Abre la vista de consultas DAX (cuarto icono de la barra izquierda), pega todo este archivo y pulsa Ejecutar.
+//      El resultado es una fila con los indicadores de toda la planta: deben coincidir con la columna
+//      "Sin filtros" de valores_esperados.csv.
+//   3. Pulsa "Actualizar modelo con cambios" para crear todas las medidas de una vez (o el enlace
+//      "Actualizar modelo: agregar nueva medida" que aparece encima de cada una).
+//   4. Asigna el formato de cada medida con la tabla de la guía (GUIA_POWERBI.md, paso 4).
+//
+// Sin la vista de consultas DAX: crea cada medida con "Nueva medida" y copia lo que va después del signo igual.
+//
+// Regla de oro: los indicadores de razón (MTBF, MTTR, disponibilidad) se calculan dividiendo sumas,
+// nunca promediando razones. Por eso todas las divisiones usan medidas base y DIVIDE.
+
+DEFINE
+    // ------------------------------------------------------------------ Confiabilidad
+    MEASURE Medidas[Órdenes] = COUNTROWS ( fct_work_orders )
+
+    MEASURE Medidas[Fallas] =
+        CALCULATE ( COUNTROWS ( fct_work_orders ), fct_work_orders[is_failure] = TRUE () )
+
+    MEASURE Medidas[Horas programadas] = SUM ( fct_asset_shift[scheduled_hours] )
+
+    MEASURE Medidas[Horas de operación] = SUM ( fct_asset_shift[operating_hours] )
+
+    MEASURE Medidas[Horas de paro no programado] = SUM ( fct_asset_shift[unplanned_down_hours] )
+
+    MEASURE Medidas[Horas de paro programado] = SUM ( fct_asset_shift[planned_down_hours] )
+
+    MEASURE Medidas[Disponibilidad] = DIVIDE ( [Horas de operación], [Horas programadas] )
+
+    MEASURE Medidas[Tiempo perdido por mantenimiento] =
+        DIVIDE ( [Horas de paro no programado] + [Horas de paro programado], [Horas programadas] )
+
+    MEASURE Medidas[MTBF (h)] = DIVIDE ( [Horas de operación], [Fallas] )
+
+    MEASURE Medidas[MTBF 3 meses (h)] =
+        VAR ultimo_dia = MAX ( dim_date[date_day] )
+        VAR periodo = DATESINPERIOD ( dim_date[date_day], ultimo_dia, -3, MONTH )
+        RETURN
+            CALCULATE ( DIVIDE ( [Horas de operación], [Fallas] ), periodo )
+
+    MEASURE Medidas[MTTR (h)] =
+        CALCULATE ( AVERAGE ( fct_work_orders[repair_hours] ), fct_work_orders[is_failure] = TRUE () )
+
+    MEASURE Medidas[Mediana de reparación (h)] =
+        CALCULATE ( MEDIAN ( fct_work_orders[repair_hours] ), fct_work_orders[is_failure] = TRUE () )
+
+    MEASURE Medidas[Mediana de respuesta (min)] =
+        60 * CALCULATE ( MEDIAN ( fct_work_orders[response_hours] ), fct_work_orders[is_failure] = TRUE () )
+
+    MEASURE Medidas[Fallas por 1.000 h] = DIVIDE ( 1000 * [Fallas], [Horas de operación] )
+
+    MEASURE Medidas[Fallas repetidas] =
+        CALCULATE (
+            COUNTROWS ( fct_work_orders ),
+            fct_work_orders[is_failure] = TRUE (),
+            fct_work_orders[is_repeat_failure] = TRUE ()
+        )
+
+    MEASURE Medidas[% fallas repetidas] = DIVIDE ( [Fallas repetidas], [Fallas] )
+
+    MEASURE Medidas[Horas de producción perdidas por falla] =
+        DIVIDE (
+            CALCULATE ( SUM ( fct_work_orders[unplanned_downtime_hours] ), fct_work_orders[is_failure] = TRUE () ),
+            [Fallas]
+        )
+
+    // ------------------------------------------------------------------ Costos
+    // Costo cargado a las órdenes: mano de obra, repuestos y servicios externos.
+    // Usa esta medida cuando el visual corte por componente, tipo de orden o técnico.
+    MEASURE Medidas[Costo de las órdenes] = SUM ( fct_work_orders[maintenance_cost] )
+
+    // Repuestos que salieron del almacén sin una orden válida: plata real que no pertenece a ninguna máquina.
+    MEASURE Medidas[Repuestos sin orden] =
+        CALCULATE ( SUM ( fct_parts_usage[line_cost] ), fct_parts_usage[order_match] <> "OK" )
+
+    // Costo total de mantenimiento. Úsala para totales por fecha, área o máquina.
+    MEASURE Medidas[Costo de mantenimiento] = [Costo de las órdenes] + [Repuestos sin orden]
+
+    MEASURE Medidas[Costo de mano de obra] = SUM ( fct_work_orders[labour_cost] )
+
+    MEASURE Medidas[Costo de repuestos] = SUM ( fct_work_orders[parts_cost] ) + [Repuestos sin orden]
+
+    MEASURE Medidas[Costo de servicios externos] = SUM ( fct_work_orders[external_cost] )
+
+    MEASURE Medidas[Producción perdida] = SUM ( fct_work_orders[downtime_cost] )
+
+    MEASURE Medidas[Costo total de las fallas] = [Costo de mantenimiento] + [Producción perdida]
+
+    MEASURE Medidas[Costo por hora operada] = DIVIDE ( [Costo de mantenimiento], [Horas de operación] )
+
+    MEASURE Medidas[Horas hombre] = SUM ( fct_work_orders[labour_hours] )
+
+    MEASURE Medidas[% trabajo reactivo] =
+        DIVIDE ( CALCULATE ( [Horas hombre], dim_order_type[work_group] = "REACTIVO" ), [Horas hombre] )
+
+    // Pareto: porcentaje acumulado del costo, de la máquina más costosa a la menos costosa.
+    // Funciona en un visual cuyo eje sea dim_asset[asset_id].
+    MEASURE Medidas[% acumulado del costo] =
+        VAR costo_actual = [Costo total de las fallas]
+        VAR maquinas =
+            ADDCOLUMNS ( ALLSELECTED ( dim_asset[asset_id] ), "@costo", [Costo total de las fallas] )
+        VAR acumulado = SUMX ( FILTER ( maquinas, [@costo] >= costo_actual ), [@costo] )
+        VAR total = SUMX ( maquinas, [@costo] )
+        RETURN
+            IF ( NOT ISBLANK ( costo_actual ), DIVIDE ( acumulado, total ) )
+
+    // ------------------------------------------------------------------ Preventivo y pendientes
+    MEASURE Medidas[Preventivos programados] =
+        CALCULATE ( COUNTROWS ( fct_pm_compliance ), fct_pm_compliance[outcome] <> "PENDIENTE" )
+
+    MEASURE Medidas[Preventivos a tiempo] =
+        CALCULATE ( COUNTROWS ( fct_pm_compliance ), fct_pm_compliance[outcome] = "A_TIEMPO" )
+
+    MEASURE Medidas[Preventivos omitidos] =
+        CALCULATE ( COUNTROWS ( fct_pm_compliance ), fct_pm_compliance[outcome] = "OMITIDO" )
+
+    MEASURE Medidas[Cumplimiento del preventivo] =
+        DIVIDE ( [Preventivos a tiempo], [Preventivos programados] )
+
+    MEASURE Medidas[Órdenes abiertas] =
+        CALCULATE (
+            COUNTROWS ( fct_work_orders ),
+            fct_work_orders[status] IN { "ABIERTA", "EN_ESPERA_REPUESTO" }
+        )
+
+    // El pendiente es una foto al final de cada semana: no se suma entre semanas, se toma la última.
+    MEASURE Medidas[Órdenes pendientes] =
+        VAR ultima_semana = MAX ( kpi_backlog_week[week_start] )
+        RETURN
+            CALCULATE ( SUM ( kpi_backlog_week[open_orders] ), kpi_backlog_week[week_start] = ultima_semana )
+
+    // ------------------------------------------------------------------ Producción
+    MEASURE Medidas[Horas de paro según producción] = SUM ( fct_production_stops[stop_hours] )
+
+    MEASURE Medidas[% del tiempo perdido] =
+        DIVIDE (
+            [Horas de paro según producción],
+            CALCULATE (
+                [Horas de paro según producción],
+                REMOVEFILTERS ( fct_production_stops[cause_name], fct_production_stops[cause_group] )
+            )
+        )
+
+// Comprobación: una fila con los indicadores de toda la planta (compara con valores_esperados.csv).
+EVALUATE
+    ROW (
+        "Órdenes", [Órdenes],
+        "Fallas", [Fallas],
+        "Horas programadas", [Horas programadas],
+        "Horas de operación", [Horas de operación],
+        "Horas de paro no programado", [Horas de paro no programado],
+        "Disponibilidad", [Disponibilidad],
+        "MTBF (h)", [MTBF (h)],
+        "MTTR (h)", [MTTR (h)],
+        "Mediana de reparación (h)", [Mediana de reparación (h)],
+        "Fallas por 1.000 h", [Fallas por 1.000 h],
+        "% fallas repetidas", [% fallas repetidas],
+        "Costo de mantenimiento", [Costo de mantenimiento],
+        "Producción perdida", [Producción perdida],
+        "% trabajo reactivo", [% trabajo reactivo],
+        "Cumplimiento del preventivo", [Cumplimiento del preventivo],
+        "Preventivos omitidos", [Preventivos omitidos],
+        "Órdenes abiertas", [Órdenes abiertas]
+    )
+
+// Comprobación por año (compara 2025 con la columna "Año = 2025").
+EVALUATE
+    SUMMARIZECOLUMNS (
+        dim_date[year_number],
+        "Fallas", [Fallas],
+        "Disponibilidad", [Disponibilidad],
+        "MTBF (h)", [MTBF (h)],
+        "MTTR (h)", [MTTR (h)],
+        "Costo de mantenimiento", [Costo de mantenimiento],
+        "Cumplimiento del preventivo", [Cumplimiento del preventivo]
+    )
+    ORDER BY dim_date[year_number]

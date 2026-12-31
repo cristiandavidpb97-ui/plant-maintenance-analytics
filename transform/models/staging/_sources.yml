@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: cmms
+    description: "Exports of the maintenance management system (CMMS). Loaded as text, exactly as received."
+    schema: raw
+    tables:
+      - name: ordenes_2024
+        identifier: cmms_ordenes_2024
+        description: "Work orders created in 2024. Old CMMS layout: semicolons, dd/mm/yyyy dates, decimal comma, a footer row."
+      - name: ordenes_2025
+        identifier: cmms_ordenes_2025
+        description: "Work orders created in 2025. New CMMS layout: ISO dates, coded types and components."
+      - name: ordenes_2026
+        identifier: cmms_ordenes_2026
+        description: "Work orders created in 2026 (until the export date). Same as 2025 plus the shift."
+      - name: equipos
+        identifier: cmms_equipos
+        description: "Asset register (spreadsheet kept by maintenance)."
+      - name: tecnicos
+        identifier: cmms_tecnicos
+        description: "Maintenance technicians."
+  - name: erp
+    description: "Warehouse data from the ERP."
+    schema: raw
+    tables:
+      - name: repuestos
+        identifier: erp_repuestos
+        description: "Spare-part master data."
+      - name: consumo_repuestos
+        identifier: erp_consumo_repuestos
+        description: "Spare parts issued by the maintenance warehouse, one row per issue or return."
+  - name: prod
+    description: "Records kept by production."
+    schema: raw
+    tables:
+      - name: paros
+        identifier: prod_paros
+        description: "Stop log filled in by the operators, times rounded to five minutes."
+      - name: calendario_turnos
+        identifier: prod_calendario_turnos
+        description: "Shift calendar by area: which shifts were scheduled for production."
+      - name: festivos
+        identifier: prod_festivos
+        description: "Public holidays."

@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: int_work_orders__deduplicated
+    description: "One row per work order (rule R02)."
+    columns:
+      - name: order_number
+        data_tests: [unique, not_null]
+  - name: int_work_orders__standardized
+    description: "Asset, technician, order type and dates in a consistent form (rules R03 to R07, R11, R12)."
+    columns:
+      - name: order_number
+        data_tests: [unique, not_null]
+      - name: asset_match
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['EXACTO', 'FORMATO', 'ALIAS', 'NO_RESUELTO']
+  - name: int_work_orders__classified
+    description: "Component and failure mode of each corrective order: recorded, inferred from the description or unclassified (rules R09 and R10)."
+    columns:
+      - name: order_number
+        data_tests: [unique, not_null]
+      - name: component_source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['REGISTRADO', 'INFERIDO', 'SIN_CLASIFICAR', 'NO_APLICA']
+  - name: int_stops__cleaned
+    description: "Production stops without repeated records (rule R18), with the cause decoded."
+    columns:
+      - name: stop_id
+        data_tests: [unique, not_null]
+      - name: stop_hours
+        data_tests: [not_negative]
+  - name: int_stops__matched
+    description: "Production stops paired with the work order that explains them."
+    columns:
+      - name: stop_id
+        data_tests: [unique, not_null]
+      - name: order_number
+        data_tests: [unique, not_null]
+  - name: int_work_orders__cleaned
+    description: "The cleaned work order with every repair applied and flagged (adds rule R08 and the derived times)."
+    data_tests:
+      - expression_is_true:
+          arguments:
+            expression: "started_at is null or finished_at is null or finished_at >= started_at"
+    columns:
+      - name: order_number
+        data_tests: [unique, not_null]
+      - name: finish_source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['REGISTRADO', 'IMPUTADO_PARO', 'IMPUTADO_HORAS', 'SIN_FECHA']
+      - name: repair_hours
+        data_tests: [not_negative]
+  - name: int_parts_issues__cleaned
+    description: "Spare parts used: copies removed, returns netted, order numbers repaired (rules R14 to R17)."
+    columns:
+      - name: usage_id
+        data_tests: [unique, not_null]
+      - name: order_match
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['OK', 'ORDEN_NO_EXISTE', 'SIN_ORDEN']
+  - name: int_downtime__intervals
+    description: "Periods in which maintenance kept a machine stopped, one interval per order."
+    columns:
+      - name: order_number
+        data_tests: [unique, not_null]
+      - name: downtime_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['NO_PROGRAMADO', 'PROGRAMADO']
+  - name: int_downtime__by_shift
+    description: "Downtime intervals split over the scheduled shifts they touch (interval overlap join)."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [order_number, date_day, shift_id]
+    columns:
+      - name: down_hours
+        data_tests:
+          - between:
+              arguments:
+                min_value: 0
+                max_value: 8.0001

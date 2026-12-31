@@ -1,0 +1,15 @@
+rule_id,issue,injected,detected,difference
+R02,Órdenes duplicadas,213,213,0
+R03,Equipo con otro formato o por nombre (R03 + R04),874,869,-5
+R05,Equipo no identificable,73,73,0
+R06,Fechas invertidas,129,129,0
+R07,Año equivocado en la fecha de fin,60,60,0
+R08,Orden cerrada sin fecha de fin,263,263,0
+R09,Correctivo sin componente,758,758,0
+R11,Emergencia registrada como preventivo,82,82,0
+R13,Horas hombre en otro formato,1036,1036,0
+R14,Líneas de repuestos duplicadas,209,199,-10
+R15,Devoluciones al almacén,126,126,0
+R16,Número de orden mal escrito (reparable),159,165,6
+R17,Salida sin orden o con orden inexistente,533,548,15
+R18,Paros duplicados,403,403,0

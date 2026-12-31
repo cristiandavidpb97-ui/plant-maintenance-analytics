@@ -1,0 +1,32 @@
+component_id,component_name_es,component_name_en,system_id,system_name_es,system_name_en,specialty
+HID_BOMBA,Bomba hidráulica,Hydraulic pump,HID,Hidráulico,Hydraulic,MEC
+HID_SELLOS,Sellos y empaques de cilindro,Cylinder seals,HID,Hidráulico,Hydraulic,MEC
+HID_MANG,Mangueras y racores,Hoses and fittings,HID,Hidráulico,Hydraulic,MEC
+HID_VALV,Válvulas hidráulicas,Hydraulic valves,HID,Hidráulico,Hydraulic,MEC
+MEC_RODA,Rodamientos,Bearings,MEC,Mecánico,Mechanical,MEC
+MEC_TRANS,"Transmisión (correas, cadenas y acoples)","Drive train (belts, chains, couplings)",MEC,Mecánico,Mechanical,MEC
+MEC_GUIA,"Guías, bujes y columnas",Guides and bushings,MEC,Mecánico,Mechanical,MEC
+MEC_HUSI,Husillo,Spindle,MEC,Mecánico,Mechanical,MEC
+MEC_HERR,"Herramental, troquel o molde","Tooling, die or mould",MEC,Mecánico,Mechanical,MEC
+MEC_BANDA,Banda y rodillos,Belt and rollers,MEC,Mecánico,Mechanical,MEC
+MEC_FRENO,Freno y embrague,Brake and clutch,MEC,Mecánico,Mechanical,MEC
+LUB_SIST,Sistema de lubricación,Lubrication system,MEC,Mecánico,Mechanical,MEC
+EST_ESTR,"Estructura, guardas y seguridad","Frame, guards and safety",MEC,Mecánico,Mechanical,MEC
+ELE_MOTOR,Motor eléctrico,Electric motor,ELE,Eléctrico,Electrical,ELE
+ELE_VARI,Variador de frecuencia,Variable frequency drive,ELE,Eléctrico,Electrical,ELE
+ELE_CONT,"Contactores, relés y protecciones","Contactors, relays and protections",ELE,Eléctrico,Electrical,ELE
+ELE_RESI,Resistencias y termocuplas,Heaters and thermocouples,ELE,Eléctrico,Electrical,ELE
+ELE_CABL,Cableado y conexiones,Wiring and connections,ELE,Eléctrico,Electrical,ELE
+BAT_TRAC,Batería y sistema de tracción,Battery and traction system,ELE,Eléctrico,Electrical,ELE
+CTL_PLC,PLC y módulos,PLC and modules,CTL,Control e instrumentación,Control and instrumentation,INS
+CTL_SENS,Sensores y finales de carrera,Sensors and limit switches,CTL,Control e instrumentación,Control and instrumentation,INS
+CTL_HMI,HMI y comunicaciones,HMI and communications,CTL,Control e instrumentación,Control and instrumentation,INS
+CTL_SERVO,Servomotores y drives,Servo motors and drives,CTL,Control e instrumentación,Control and instrumentation,INS
+NEU_CIL,Cilindros y válvulas neumáticas,Pneumatic cylinders and valves,NEU,Neumático,Pneumatic,MEC
+NEU_FUGA,Red de aire y unidad de mantenimiento,Air lines and FRL unit,NEU,Neumático,Pneumatic,MEC
+TER_QUEM,Quemador y tren de gas,Burner and gas train,TER,Térmico y fluidos,Thermal and fluids,INS
+TER_INTC,"Intercambiador, bombas y tuberías","Heat exchanger, pumps and piping",TER,Térmico y fluidos,Thermal and fluids,MEC
+TER_REFR,Circuito de refrigeración,Refrigeration circuit,TER,Térmico y fluidos,Thermal and fluids,MEC
+COM_AIRE,Unidad compresora y separador,Air end and separator,MEC,Mecánico,Mechanical,MEC
+SIN_CLASIFICAR,Sin clasificar,Unclassified,ND,Sin clasificar,Unclassified,ND
+NO_APLICA,No aplica,Not applicable,NA,No aplica,Not applicable,NA

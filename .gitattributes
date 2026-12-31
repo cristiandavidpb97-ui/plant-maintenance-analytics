@@ -1,0 +1,13 @@
+# Text is stored and checked out with LF on every operating system, so a file the pipeline regenerates
+# on Windows is byte-identical to the one in the repository.
+* text=auto eol=lf
+
+# The raw "exports" are evidence: never converted (four of them come with CRLF, as a Windows system would write them).
+data/raw/*.csv -text
+
+*.xlsx binary
+*.png  binary
+*.pdf  binary
+*.otf  binary
+*.pbix binary
+*.duckdb binary

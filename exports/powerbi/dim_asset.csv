@@ -1,0 +1,75 @@
+asset_id,asset_name,class_id,class_name_es,class_name_en,area_id,area_name_es,area_name_en,line,manufacturer,model,install_date,retire_date,is_active,criticality,downtime_cost_per_hour
+BT-01,Banda transportadora 01,BT,Banda transportadora,Conveyor,ENS,Ensamble,Assembly,ENS-L1,Transmaq,BT569,2017-02-01,,true,A,1700000.0
+BT-02,Banda transportadora 02,BT,Banda transportadora,Conveyor,ENS,Ensamble,Assembly,ENS-L2,Transmaq,BT151,2011-07-01,,true,A,1700000.0
+BT-03,Banda transportadora 03,BT,Banda transportadora,Conveyor,ENS,Ensamble,Assembly,ENS-L1,Transmaq,BT796,2008-05-01,,true,B,750000.0
+BT-04,Banda transportadora 04,BT,Banda transportadora,Conveyor,ENS,Ensamble,Assembly,ENS-L2,Transmaq,BT163,2017-09-01,,true,B,750000.0
+BT-05,Banda transportadora 05,BT,Banda transportadora,Conveyor,ENS,Ensamble,Assembly,ENS-L1,Transmaq,BT657,2022-08-01,,true,B,750000.0
+BT-06,Banda transportadora 06,BT,Banda transportadora,Conveyor,ENS,Ensamble,Assembly,ENS-L2,Transmaq,BT109,2009-01-01,,true,B,750000.0
+BT-07,Banda transportadora 07,BT,Banda transportadora,Conveyor,ENS,Ensamble,Assembly,ENS-L1,Transmaq,BT805,2007-06-01,,true,C,170000.0
+BT-08,Banda transportadora 08,BT,Banda transportadora,Conveyor,ENS,Ensamble,Assembly,ENS-L2,Transmaq,BT258,2010-04-01,,true,C,170000.0
+CA-01,Caldera 01,CA,Caldera,Boiler,SER,Servicios industriales,Utilities,SER-L1,Calderas del Centro,CA388,2020-04-01,,true,A,2600000.0
+CA-02,Caldera 02,CA,Caldera,Boiler,SER,Servicios industriales,Utilities,SER-L2,Calderas del Centro,CA293,2015-08-01,,true,B,600000.0
+CH-01,Chiller 01,CH,Chiller,Chiller,SER,Servicios industriales,Utilities,SER-L1,Frioproceso,CH617,2016-12-01,,true,A,2600000.0
+CH-02,Chiller 02,CH,Chiller,Chiller,SER,Servicios industriales,Utilities,SER-L2,Frioproceso,CH515,2009-08-01,,true,B,600000.0
+CH-03,Chiller 03,CH,Chiller,Chiller,SER,Servicios industriales,Utilities,SER-L1,Frioproceso,CH865,2014-03-01,,true,B,600000.0
+CN-01,Centro de mecanizado CNC 01,CN,Centro de mecanizado CNC,CNC machining centre,MEC,Mecanizado,Machining,MEC-L1,CNC Andes,CN421,2008-05-01,,true,A,1400000.0
+CN-02,Centro de mecanizado CNC 02,CN,Centro de mecanizado CNC,CNC machining centre,MEC,Mecanizado,Machining,MEC-L2,CNC Andes,CN787,2011-07-01,,true,A,1400000.0
+CN-03,Centro de mecanizado CNC 03,CN,Centro de mecanizado CNC,CNC machining centre,MEC,Mecanizado,Machining,MEC-L1,Mectron,CN392,2011-09-01,,true,A,1400000.0
+CN-04,Centro de mecanizado CNC 04,CN,Centro de mecanizado CNC,CNC machining centre,MEC,Mecanizado,Machining,MEC-L2,CNC Andes,CN689,2012-07-01,,true,ND,650000.0
+CN-05,Centro de mecanizado CNC 05,CN,Centro de mecanizado CNC,CNC machining centre,MEC,Mecanizado,Machining,MEC-L1,CNC Andes,CN801,2009-09-01,,true,B,650000.0
+CN-06,Centro de mecanizado CNC 06,CN,Centro de mecanizado CNC,CNC machining centre,MEC,Mecanizado,Machining,MEC-L2,Mectron,CN894,2015-05-01,,true,B,650000.0
+CN-07,Centro de mecanizado CNC 07,CN,Centro de mecanizado CNC,CNC machining centre,MEC,Mecanizado,Machining,MEC-L1,Mectron,CN859,2020-08-01,,true,B,650000.0
+CN-08,Centro de mecanizado CNC 08,CN,Centro de mecanizado CNC,CNC machining centre,MEC,Mecanizado,Machining,MEC-L2,Mectron,CN122,2014-02-01,,true,C,150000.0
+CO-01,Compresor de tornillo 01,CO,Compresor de tornillo,Screw compressor,SER,Servicios industriales,Utilities,SER-L1,Compresa,CO548,2018-11-01,,true,A,2600000.0
+CO-02,Compresor de tornillo 02,CO,Compresor de tornillo,Screw compressor,SER,Servicios industriales,Utilities,SER-L2,Airtec,CO460,2017-09-01,,true,A,2600000.0
+CO-03,Compresor de tornillo 03,CO,Compresor de tornillo,Screw compressor,SER,Servicios industriales,Utilities,SER-L1,Compresa,CO113,2016-06-01,,true,B,600000.0
+CO-04,Compresor de tornillo 04,CO,Compresor de tornillo,Screw compressor,SER,Servicios industriales,Utilities,SER-L2,Airtec,CO194,2022-06-01,,true,ND,600000.0
+CP-01,Cabina de pintura 01,CP,Cabina de pintura,Paint booth,PIN,Pintura,Painting,PIN-L1,Acabados Industriales,CP701,2018-11-01,,true,A,2200000.0
+CP-02,Cabina de pintura 02,CP,Cabina de pintura,Paint booth,PIN,Pintura,Painting,PIN-L2,Acabados Industriales,CP495,2018-03-01,,true,B,900000.0
+DESCONOCIDO,Equipo no identificado,ND,Sin clase,No class,ND,Sin área,No area,,,,,,false,ND,0.0
+HO-01,Horno de curado 01,HO,Horno de curado,Curing oven,PIN,Pintura,Painting,PIN-L1,Termoproceso,HO662,2010-01-01,,true,A,2200000.0
+HO-02,Horno de curado 02,HO,Horno de curado,Curing oven,PIN,Pintura,Painting,PIN-L2,Termoproceso,HO758,2022-09-01,,true,A,2200000.0
+HO-03,Horno de curado 03,HO,Horno de curado,Curing oven,PIN,Pintura,Painting,PIN-L1,Termoproceso,HO163,2006-01-01,,true,B,900000.0
+IN-01,Inyectora de plástico 01,IN,Inyectora de plástico,Injection moulding machine,INY,Inyección,Injection moulding,INY-L1,Plastimaq,IN222,2016-09-01,,true,A,1600000.0
+IN-02,Inyectora de plástico 02,IN,Inyectora de plástico,Injection moulding machine,INY,Inyección,Injection moulding,INY-L2,Injectomat,IN587,2013-02-01,,true,A,1600000.0
+IN-03,Inyectora de plástico 03,IN,Inyectora de plástico,Injection moulding machine,INY,Inyección,Injection moulding,INY-L1,Plastimaq,IN809,2013-10-01,,true,A,1600000.0
+IN-04,Inyectora de plástico 04,IN,Inyectora de plástico,Injection moulding machine,INY,Inyección,Injection moulding,INY-L2,Injectomat,IN742,2010-08-01,,true,A,1600000.0
+IN-05,Inyectora de plástico 05,IN,Inyectora de plástico,Injection moulding machine,INY,Inyección,Injection moulding,INY-L1,Plastimaq,IN491,2012-06-01,,true,B,700000.0
+IN-06,Inyectora de plástico 06,IN,Inyectora de plástico,Injection moulding machine,INY,Inyección,Injection moulding,INY-L2,Injectomat,IN206,2015-09-01,,true,B,700000.0
+IN-07,Inyectora de plástico 07,IN,Inyectora de plástico,Injection moulding machine,INY,Inyección,Injection moulding,INY-L1,Injectomat,IN617,2014-07-01,,true,B,700000.0
+IN-08,Inyectora de plástico 08,IN,Inyectora de plástico,Injection moulding machine,INY,Inyección,Injection moulding,INY-L2,Injectomat,IN874,2008-03-01,,true,B,700000.0
+IN-09,Inyectora de plástico 09,IN,Inyectora de plástico,Injection moulding machine,INY,Inyección,Injection moulding,INY-L1,Injectomat,IN530,2014-02-01,,true,B,700000.0
+IN-10,Inyectora de plástico 10,IN,Inyectora de plástico,Injection moulding machine,INY,Inyección,Injection moulding,INY-L2,Plastimaq,IN898,2025-02-03,,true,C,160000.0
+LV-01,Lavadora industrial de piezas 01,LV,Lavadora industrial de piezas,Industrial parts washer,PIN,Pintura,Painting,PIN-L1,Acabados Industriales,LV568,2017-07-01,,true,B,900000.0
+LV-02,Lavadora industrial de piezas 02,LV,Lavadora industrial de piezas,Industrial parts washer,PIN,Pintura,Painting,PIN-L2,Acabados Industriales,LV452,2007-09-01,,true,C,200000.0
+MC-01,Montacargas eléctrico 01,MC,Montacargas eléctrico,Electric forklift,LOG,Logística,Logistics,LOG-L1,Movicarga,MC624,2021-06-01,,true,B,250000.0
+MC-02,Montacargas eléctrico 02,MC,Montacargas eléctrico,Electric forklift,LOG,Logística,Logistics,LOG-L2,Movicarga,MC687,2015-05-01,,true,B,250000.0
+MC-03,Montacargas eléctrico 03,MC,Montacargas eléctrico,Electric forklift,LOG,Logística,Logistics,LOG-L1,Movicarga,MC418,2022-02-01,,true,C,90000.0
+MC-04,Montacargas eléctrico 04,MC,Montacargas eléctrico,Electric forklift,LOG,Logística,Logistics,LOG-L2,Movicarga,MC700,2010-07-01,,true,C,90000.0
+PG-01,Puente grúa 01,PG,Puente grúa,Overhead crane,EST,Estampado,Stamping,EST-L1,Izajes Técnicos,PG259,2022-11-01,,true,A,1900000.0
+PG-02,Puente grúa 02,PG,Puente grúa,Overhead crane,EST,Estampado,Stamping,EST-L2,Izajes Técnicos,PG115,2020-09-01,,true,ND,800000.0
+PG-03,Puente grúa 03,PG,Puente grúa,Overhead crane,EST,Estampado,Stamping,EST-L1,Izajes Técnicos,PG748,2014-11-01,,true,B,800000.0
+PH-01,Prensa hidráulica 01,PH,Prensa hidráulica,Hydraulic press,EST,Estampado,Stamping,EST-L1,Presstek,PH749,2012-12-01,,true,A,1900000.0
+PH-02,Prensa hidráulica 02,PH,Prensa hidráulica,Hydraulic press,EST,Estampado,Stamping,EST-L2,Presstek,PH665,2021-07-01,,true,A,1900000.0
+PH-03,Prensa hidráulica 03,PH,Prensa hidráulica,Hydraulic press,EST,Estampado,Stamping,EST-L1,Presstek,PH683,2010-07-01,,true,A,1900000.0
+PH-04,Prensa hidráulica 04,PH,Prensa hidráulica,Hydraulic press,EST,Estampado,Stamping,EST-L2,Presstek,PH864,2011-07-01,,true,A,1900000.0
+PH-05,Prensa hidráulica 05,PH,Prensa hidráulica,Hydraulic press,EST,Estampado,Stamping,EST-L1,Presstek,PH780,2010-06-01,,true,B,800000.0
+PH-06,Prensa hidráulica 06,PH,Prensa hidráulica,Hydraulic press,EST,Estampado,Stamping,EST-L2,Hidroprensas,PH114,2017-06-01,,true,B,800000.0
+PH-07,Prensa hidráulica 07,PH,Prensa hidráulica,Hydraulic press,EST,Estampado,Stamping,EST-L1,Presstek,PH514,2020-01-01,,true,B,800000.0
+PH-08,Prensa hidráulica 08,PH,Prensa hidráulica,Hydraulic press,EST,Estampado,Stamping,EST-L2,Presstek,PH542,2010-07-01,,true,B,800000.0
+PH-09,Prensa hidráulica 09,PH,Prensa hidráulica,Hydraulic press,EST,Estampado,Stamping,EST-L1,Hidroprensas,PH677,2010-02-01,,true,B,800000.0
+PH-10,Prensa hidráulica 10,PH,Prensa hidráulica,Hydraulic press,EST,Estampado,Stamping,EST-L2,Hidroprensas,PH580,2006-11-01,,true,C,180000.0
+RS-01,Robot de soldadura 01,RS,Robot de soldadura,Welding robot,ENS,Ensamble,Assembly,ENS-L1,Robotek,RS495,2008-05-01,,true,A,1700000.0
+RS-02,Robot de soldadura 02,RS,Robot de soldadura,Welding robot,ENS,Ensamble,Assembly,ENS-L2,Robotek,RS664,2012-09-01,,true,A,1700000.0
+RS-03,Robot de soldadura 03,RS,Robot de soldadura,Welding robot,ENS,Ensamble,Assembly,ENS-L1,Robotek,RS740,2012-12-01,,true,B,750000.0
+RS-04,Robot de soldadura 04,RS,Robot de soldadura,Welding robot,ENS,Ensamble,Assembly,ENS-L2,Robotek,RS319,2019-11-01,,true,B,750000.0
+TE-01,Torre de enfriamiento 01,TE,Torre de enfriamiento,Cooling tower,SER,Servicios industriales,Utilities,SER-L1,Frioproceso,TE220,2019-07-01,,true,B,600000.0
+TE-02,Torre de enfriamiento 02,TE,Torre de enfriamiento,Cooling tower,SER,Servicios industriales,Utilities,SER-L2,Frioproceso,TE795,2007-08-01,,true,B,600000.0
+TO-01,Torno CNC 01,TO,Torno CNC,CNC lathe,MEC,Mecanizado,Machining,MEC-L1,CNC Andes,TO593,2009-01-01,,true,A,1400000.0
+TO-02,Torno CNC 02,TO,Torno CNC,CNC lathe,MEC,Mecanizado,Machining,MEC-L2,CNC Andes,TO322,2010-06-01,,true,B,650000.0
+TO-03,Torno CNC 03,TO,Torno CNC,CNC lathe,MEC,Mecanizado,Machining,MEC-L1,Mectron,TO365,2012-12-01,,true,B,650000.0
+TO-04,Torno CNC 04,TO,Torno CNC,CNC lathe,MEC,Mecanizado,Machining,MEC-L2,CNC Andes,TO229,2013-11-01,,true,C,150000.0
+TR-01,Troqueladora mecánica 01,TR,Troqueladora mecánica,Mechanical stamping press,EST,Estampado,Stamping,EST-L1,Mecapress,TR198,2015-11-01,,true,A,1900000.0
+TR-02,Troqueladora mecánica 02,TR,Troqueladora mecánica,Mechanical stamping press,EST,Estampado,Stamping,EST-L2,Presstek,TR240,2011-02-01,,true,A,1900000.0
+TR-03,Troqueladora mecánica 03,TR,Troqueladora mecánica,Mechanical stamping press,EST,Estampado,Stamping,EST-L1,Presstek,TR223,2010-01-01,,true,B,800000.0
+TR-04,Troqueladora mecánica 04,TR,Troqueladora mecánica,Mechanical stamping press,EST,Estampado,Stamping,EST-L2,Mecapress,TR847,2011-07-01,2026-06-30,false,B,800000.0

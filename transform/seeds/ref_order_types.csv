@@ -1,0 +1,7 @@
+order_type,order_type_name_es,order_type_name_en,work_group,is_corrective,is_planned,sort_order
+CORRECTIVO_EMERGENCIA,Correctivo de emergencia,Emergency corrective,REACTIVO,True,False,1
+CORRECTIVO,Correctivo,Corrective,REACTIVO,True,False,2
+CORRECTIVO_PROGRAMADO,Correctivo programado,Planned corrective,PROACTIVO,True,True,3
+PREVENTIVO,Preventivo,Preventive,PROACTIVO,False,True,4
+PREDICTIVO,Predictivo,Predictive,PROACTIVO,False,True,5
+MEJORA,Mejora,Improvement,MEJORA,False,True,6

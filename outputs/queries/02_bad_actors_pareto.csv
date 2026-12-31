@@ -1,0 +1,21 @@
+cost_rank,asset_id,asset_name,criticality,failures,unplanned_down_hours,maintenance_cost_mcop,downtime_cost_mcop,share_pct,cumulative_pct,pareto_class
+1,PH-04,Prensa hidráulica 04,A,157.0,1063.0,167.9,2019.3,6.9,6.9,A
+2,CH-01,Chiller 01,A,65.0,760.0,61.2,1975.0,6.5,13.4,A
+3,IN-04,Inyectora de plástico 04,A,150.0,804.0,166.3,1286.5,4.6,18.0,A
+4,IN-01,Inyectora de plástico 01,A,104.0,806.0,116.8,1289.9,4.5,22.5,A
+5,TR-02,Troqueladora mecánica 02,A,78.0,593.0,99.5,1127.4,3.9,26.4,A
+6,TR-01,Troqueladora mecánica 01,A,74.0,488.0,84.6,926.8,3.2,29.6,A
+7,IN-02,Inyectora de plástico 02,A,99.0,557.0,118.6,890.6,3.2,32.8,A
+8,PG-01,Puente grúa 01,A,58.0,452.0,55.8,859.6,2.9,35.7,A
+9,PH-01,Prensa hidráulica 01,A,69.0,412.0,110.8,782.2,2.8,38.5,A
+10,RS-01,Robot de soldadura 01,A,61.0,426.0,76.9,724.3,2.5,41.0,A
+11,IN-03,Inyectora de plástico 03,A,105.0,417.0,129.8,667.3,2.5,43.6,A
+12,PH-02,Prensa hidráulica 02,A,90.0,336.0,99.6,637.9,2.3,45.9,A
+13,IN-09,Inyectora de plástico 09,B,151.0,835.0,140.3,584.6,2.3,48.2,A
+14,PH-07,Prensa hidráulica 07,B,105.0,666.0,183.5,532.7,2.3,50.5,A
+15,PH-03,Prensa hidráulica 03,A,82.0,325.0,92.2,616.8,2.2,52.7,A
+16,TO-01,Torno CNC 01,A,33.0,433.0,55.3,606.2,2.1,54.8,A
+17,TR-04,Troqueladora mecánica 04,B,83.0,650.0,88.7,520.2,1.9,56.8,A
+18,IN-08,Inyectora de plástico 08,B,91.0,721.0,94.5,504.7,1.9,58.7,A
+19,CO-02,Compresor de tornillo 02,A,62.0,203.0,68.5,528.4,1.9,60.5,A
+20,PH-09,Prensa hidráulica 09,B,102.0,573.0,134.5,458.1,1.9,62.4,A

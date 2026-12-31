@@ -1,0 +1,109 @@
+table dq_validation
+	lineageTag: ac1aa19e-6ddb-52d1-abb5-ba8cc645df0d
+
+	column metric_id
+		dataType: string
+		lineageTag: cf95e6d1-9414-556b-a899-92b74aac5845
+		summarizeBy: none
+		sourceColumn: metric_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 21b0556e-1a71-5c53-9a6a-fdefea641448
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	column metric_name
+		dataType: string
+		lineageTag: e228f102-f665-532f-aff6-611be5bfe7aa
+		summarizeBy: none
+		sourceColumn: metric_name
+		sortByColumn: sort_order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit
+		dataType: string
+		lineageTag: 3e960d0a-785b-5e5d-9fd5-a17b63e550a1
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column naive_value
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 0c244674-e530-5d24-9818-cd36220eb888
+		summarizeBy: none
+		sourceColumn: naive_value
+
+		annotation SummarizationSetBy = User
+
+	column clean_value
+		dataType: double
+		formatString: #,0.0
+		lineageTag: c2d806fc-46ee-510a-9329-166253d65486
+		summarizeBy: none
+		sourceColumn: clean_value
+
+		annotation SummarizationSetBy = User
+
+	column true_value
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2d90e3bd-8a2a-5ae6-8723-4b47a09d0b79
+		summarizeBy: none
+		sourceColumn: true_value
+
+		annotation SummarizationSetBy = User
+
+	column naive_error_pct
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 1c7d0415-20e0-5b21-8308-b15a1b9b08fe
+		summarizeBy: none
+		sourceColumn: naive_error_pct
+
+		annotation SummarizationSetBy = User
+
+	column clean_error_pct
+		dataType: double
+		formatString: #,0.0
+		lineageTag: ede8213d-d4ed-53e9-aa9c-1229f4756ad3
+		summarizeBy: none
+		sourceColumn: clean_error_pct
+
+		annotation SummarizationSetBy = User
+
+	partition dq_validation = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\dq_validation.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"metric_id", type text},
+				            {"sort_order", Int64.Type},
+				            {"metric_name", type text},
+				            {"unit", type text},
+				            {"naive_value", type number},
+				            {"clean_value", type number},
+				            {"true_value", type number},
+				            {"naive_error_pct", type number},
+				            {"clean_error_pct", type number}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,13 @@
+failure_mode_id,failure_mode_name_es,failure_mode_name_en
+FUGA,Fuga,Leak
+DESG,Desgaste,Wear
+ROTU,Rotura,Breakage
+ATAS,Atascamiento,Jamming
+SOBR,Sobrecalentamiento,Overheating
+ELEC,Falla eléctrica,Electrical fault
+DESC,Descalibración,Out of calibration
+CONT,Contaminación,Contamination
+VIBR,Vibración anormal,Abnormal vibration
+COMU,Falla de comunicación o programa,Communication or software fault
+SIN_CLASIFICAR,Sin clasificar,Unclassified
+NO_APLICA,No aplica,Not applicable

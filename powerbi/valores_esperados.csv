@@ -1,0 +1,86 @@
+filtros,medida,valor_esperado,formato
+Sin filtros,Órdenes,17750.0,0
+Sin filtros,Fallas,4193.0,0
+Sin filtros,Horas programadas,1183304.0,0
+Sin filtros,Horas de operación,1155367.0,0
+Sin filtros,Horas de paro no programado,22002.0,0
+Sin filtros,Disponibilidad,97.64,0.00 %
+Sin filtros,MTBF (h),275.5,0.0
+Sin filtros,MTTR (h),5.36,0.00
+Sin filtros,Mediana de reparación (h),1.57,0.00
+Sin filtros,Fallas por 1.000 h,3.63,0.00
+Sin filtros,% fallas repetidas,5.7,0.0 %
+Sin filtros,Costo de mantenimiento,5642912633.0,0
+Sin filtros,Producción perdida,26090627781.0,0
+Sin filtros,% trabajo reactivo,29.7,0.0 %
+Sin filtros,Cumplimiento del preventivo,82.8,0.0 %
+Sin filtros,Preventivos omitidos,439.0,0
+Sin filtros,Órdenes abiertas,170.0,0
+Año = 2025,Órdenes,6430.0,0
+Año = 2025,Fallas,1566.0,0
+Año = 2025,Horas programadas,419112.0,0
+Año = 2025,Horas de operación,408248.0,0
+Año = 2025,Horas de paro no programado,8780.0,0
+Año = 2025,Disponibilidad,97.41,0.00 %
+Año = 2025,MTBF (h),260.7,0.0
+Año = 2025,MTTR (h),5.97,0.00
+Año = 2025,Mediana de reparación (h),1.57,0.00
+Año = 2025,Fallas por 1.000 h,3.84,0.00
+Año = 2025,% fallas repetidas,6.1,0.0 %
+Año = 2025,Costo de mantenimiento,2124313792.0,0
+Año = 2025,Producción perdida,10441578806.0,0
+Año = 2025,% trabajo reactivo,29.0,0.0 %
+Año = 2025,Cumplimiento del preventivo,81.2,0.0 %
+Año = 2025,Preventivos omitidos,200.0,0
+Año = 2025,Órdenes abiertas,54.0,0
+Área = Inyección,Órdenes,2996.0,0
+Área = Inyección,Fallas,963.0,0
+Área = Inyección,Horas programadas,188424.0,0
+Área = Inyección,Horas de operación,181706.0,0
+Área = Inyección,Horas de paro no programado,5742.0,0
+Área = Inyección,Disponibilidad,96.43,0.00 %
+Área = Inyección,MTBF (h),188.7,0.0
+Área = Inyección,MTTR (h),5.65,0.00
+Área = Inyección,Mediana de reparación (h),1.72,0.00
+Área = Inyección,Fallas por 1.000 h,5.3,0.00
+Área = Inyección,% fallas repetidas,6.5,0.0 %
+Área = Inyección,Costo de mantenimiento,1130353156.0,0
+Área = Inyección,Producción perdida,6248218489.0,0
+Área = Inyección,% trabajo reactivo,39.8,0.0 %
+Área = Inyección,Cumplimiento del preventivo,78.9,0.0 %
+Área = Inyección,Preventivos omitidos,106.0,0
+Área = Inyección,Órdenes abiertas,32.0,0
+Área = Inyección y Año = 2025,Órdenes,1154.0,0
+Área = Inyección y Año = 2025,Fallas,385.0,0
+Área = Inyección y Año = 2025,Horas programadas,68328.0,0
+Área = Inyección y Año = 2025,Horas de operación,65729.0,0
+Área = Inyección y Año = 2025,Horas de paro no programado,2281.0,0
+Área = Inyección y Año = 2025,Disponibilidad,96.2,0.00 %
+Área = Inyección y Año = 2025,MTBF (h),170.7,0.0
+Área = Inyección y Año = 2025,MTTR (h),5.87,0.00
+Área = Inyección y Año = 2025,Mediana de reparación (h),1.69,0.00
+Área = Inyección y Año = 2025,Fallas por 1.000 h,5.86,0.00
+Área = Inyección y Año = 2025,% fallas repetidas,7.3,0.0 %
+Área = Inyección y Año = 2025,Costo de mantenimiento,478077085.0,0
+Área = Inyección y Año = 2025,Producción perdida,2363469256.0,0
+Área = Inyección y Año = 2025,% trabajo reactivo,42.4,0.0 %
+Área = Inyección y Año = 2025,Cumplimiento del preventivo,66.9,0.0 %
+Área = Inyección y Año = 2025,Preventivos omitidos,81.0,0
+Área = Inyección y Año = 2025,Órdenes abiertas,5.0,0
+Máquina = PH-07,Órdenes,325.0,0
+Máquina = PH-07,Fallas,105.0,0
+Máquina = PH-07,Horas programadas,19584.0,0
+Máquina = PH-07,Horas de operación,18821.0,0
+Máquina = PH-07,Horas de paro no programado,666.0,0
+Máquina = PH-07,Disponibilidad,96.11,0.00 %
+Máquina = PH-07,MTBF (h),179.3,0.0
+Máquina = PH-07,MTTR (h),6.27,0.00
+Máquina = PH-07,Mediana de reparación (h),1.98,0.00
+Máquina = PH-07,Fallas por 1.000 h,5.58,0.00
+Máquina = PH-07,% fallas repetidas,9.5,0.0 %
+Máquina = PH-07,Costo de mantenimiento,183509277.0,0
+Máquina = PH-07,Producción perdida,532743333.0,0
+Máquina = PH-07,% trabajo reactivo,44.6,0.0 %
+Máquina = PH-07,Cumplimiento del preventivo,83.1,0.0 %
+Máquina = PH-07,Preventivos omitidos,5.0,0
+Máquina = PH-07,Órdenes abiertas,5.0,0

@@ -1,0 +1,10 @@
+label,cause_name,cause_group,is_maintenance
+FALLA MECANICA,Falla mecánica,MANTENIMIENTO,True
+FALLA ELECTRICA,Falla eléctrica,MANTENIMIENTO,True
+FALLA DE INSTRUMENTACION,Falla de instrumentación,MANTENIMIENTO,True
+MANTENIMIENTO PROGRAMADO,Mantenimiento programado,MANTENIMIENTO,True
+CAMBIO DE REFERENCIA,Cambio de referencia,OPERACION,False
+FALTA DE MATERIAL,Falta de material,OPERACION,False
+AJUSTE DE CALIDAD,Ajuste de calidad,OPERACION,False
+SIN PROGRAMA,Sin programa,OPERACION,False
+OTROS,Otros,OTROS,False

@@ -1,0 +1,95 @@
+version: 2
+
+seeds:
+  - name: ref_areas
+    description: "Production areas of the plant."
+    columns:
+      - name: area_id
+        data_tests: [unique, not_null]
+  - name: ref_asset_classes
+    description: "Machine classes. The class is the first two letters of the asset code."
+    columns:
+      - name: class_id
+        data_tests: [unique, not_null]
+  - name: ref_components
+    description: "Maintainable components and the system they belong to."
+    columns:
+      - name: component_id
+        data_tests: [unique, not_null]
+  - name: ref_failure_modes
+    description: "Failure modes used to code corrective work."
+    columns:
+      - name: failure_mode_id
+        data_tests: [unique, not_null]
+  - name: ref_order_types
+    description: "Work order types and how they are grouped (reactive, proactive, improvement)."
+    columns:
+      - name: order_type
+        data_tests: [unique, not_null]
+  - name: ref_pm_plans
+    description: "Preventive plans with their interval and the tolerance (days) used to call a job on time."
+    columns:
+      - name: plan_code
+        data_tests: [unique, not_null]
+  - name: ref_shifts
+    description: "The three shifts of the plant."
+    config:
+      column_types: {start_time: varchar, end_time: varchar}
+    columns:
+      - name: shift_id
+        data_tests: [unique, not_null]
+  - name: ref_dq_rules
+    description: "Catalogue of data-quality rules: what each rule detects and what the pipeline does about it."
+    columns:
+      - name: rule_id
+        data_tests: [unique, not_null]
+  - name: map_order_type_label
+    description: "Every spelling of the order type found in the exports and the type it means."
+    columns:
+      - name: label
+        data_tests: [unique, not_null]
+  - name: map_status_label
+    description: "Every spelling of the order status found in the exports."
+    columns:
+      - name: label
+        data_tests: [unique, not_null]
+  - name: map_plan_label
+    description: "Preventive plan names and codes found in the exports."
+    columns:
+      - name: label
+        data_tests: [unique, not_null]
+  - name: map_component_label
+    description: "Component names (old CMMS) and codes (new CMMS) and the component they mean."
+    columns:
+      - name: label
+        data_tests: [unique, not_null]
+  - name: map_failure_mode_label
+    description: "Failure mode names (old CMMS) and codes (new CMMS)."
+    columns:
+      - name: label
+        data_tests: [unique, not_null]
+  - name: map_stop_cause
+    description: "Stop causes used by production and whether they belong to maintenance."
+    columns:
+      - name: label
+        data_tests: [unique, not_null]
+  - name: map_asset_alias
+    description: "Machines written by name instead of by code, and the code they mean."
+    columns:
+      - name: alias
+        data_tests: [unique, not_null]
+  - name: map_technician_alias
+    description: "Every spelling of a technician's name and the technician it means."
+    columns:
+      - name: alias
+        data_tests: [unique, not_null]
+  - name: map_component_keyword
+    description: "Words technicians use for each component. Used to classify corrective orders whose component field is empty; the longest keyword found wins."
+    columns:
+      - name: keyword
+        data_tests: [unique, not_null]
+  - name: map_failure_keyword
+    description: "Phrases that reveal the failure mode in a free-text description."
+    columns:
+      - name: keyword
+        data_tests: [unique, not_null]

@@ -1,0 +1,296 @@
+# Plant Maintenance Analytics - simulation and business parameters
+# The plant is FICTIONAL. Nothing here comes from a real company: every value is an assumption
+# you can change. After editing, run:  python scripts/run_pipeline.py
+
+seed: 20261119
+period:
+  start: "2024-01-01"
+  end: "2026-10-31"          # export date of the CMMS files
+plant_name: "Autopartes del Altiplano (planta ficticia)"
+currency: COP
+inflation_per_year: 0.06     # applied to labour rates and spare-part prices every 1 January
+
+shifts:                       # the night shift belongs to the date on which it starts
+  T1: {start: "06:00", end: "14:00", label_es: "Mañana", label_en: "Morning"}
+  T2: {start: "14:00", end: "22:00", label_es: "Tarde", label_en: "Afternoon"}
+  T3: {start: "22:00", end: "06:00", label_es: "Noche", label_en: "Night"}
+
+shutdown:                     # year-end shutdown: no production, annual overhauls are done here
+  from_month_day: "12-23"
+  to_month_day: "01-05"
+
+areas:
+  EST: {name_es: "Estampado", name_en: "Stamping", weekdays: {T1: [0,1,2,3,4,5], T2: [0,1,2,3,4,5], T3: [0,1,2,3,4,5]}, downtime_cost_per_hour: {A: 1900000, B: 800000, C: 180000}}
+  INY: {name_es: "Inyección", name_en: "Injection moulding", weekdays: {T1: [0,1,2,3,4,5], T2: [0,1,2,3,4,5], T3: [0,1,2,3,4,5]}, downtime_cost_per_hour: {A: 1600000, B: 700000, C: 160000}}
+  MEC: {name_es: "Mecanizado", name_en: "Machining", weekdays: {T1: [0,1,2,3,4,5], T2: [0,1,2,3,4,5], T3: []}, downtime_cost_per_hour: {A: 1400000, B: 650000, C: 150000}}
+  PIN: {name_es: "Pintura", name_en: "Painting", weekdays: {T1: [0,1,2,3,4,5], T2: [0,1,2,3,4], T3: []}, downtime_cost_per_hour: {A: 2200000, B: 900000, C: 200000}}
+  ENS: {name_es: "Ensamble", name_en: "Assembly", weekdays: {T1: [0,1,2,3,4,5], T2: [0,1,2,3,4,5], T3: []}, downtime_cost_per_hour: {A: 1700000, B: 750000, C: 170000}}
+  SER: {name_es: "Servicios industriales", name_en: "Utilities", weekdays: {T1: [0,1,2,3,4,5], T2: [0,1,2,3,4,5], T3: [0,1,2,3,4,5]}, downtime_cost_per_hour: {A: 2600000, B: 600000, C: 120000}}
+  LOG: {name_es: "Logística", name_en: "Logistics", weekdays: {T1: [0,1,2,3,4,5], T2: [0,1,2,3,4,5], T3: []}, downtime_cost_per_hour: {A: 500000, B: 250000, C: 90000}}
+
+# ---------------------------------------------------------------------------------------------
+# Components: beta = Weibull shape (>1 wear-out, ~1 random). specialty: MEC, ELE or INS.
+# repair = hands-on repair time in hours (lognormal median, sigma). crew = technicians on the job.
+components:
+  HID_BOMBA: {name_es: "Bomba hidráulica", name_en: "Hydraulic pump", category: HID, specialty: MEC, beta: 1.8, repair: [3.2, 0.55], crew: 2}
+  HID_SELLOS: {name_es: "Sellos y empaques de cilindro", name_en: "Cylinder seals", category: HID, specialty: MEC, beta: 2.2, repair: [3.8, 0.50], crew: 2}
+  HID_MANG: {name_es: "Mangueras y racores", name_en: "Hoses and fittings", category: HID, specialty: MEC, beta: 1.5, repair: [1.1, 0.50], crew: 1}
+  HID_VALV: {name_es: "Válvulas hidráulicas", name_en: "Hydraulic valves", category: HID, specialty: MEC, beta: 1.2, repair: [2.0, 0.60], crew: 1}
+  MEC_RODA: {name_es: "Rodamientos", name_en: "Bearings", category: MEC, specialty: MEC, beta: 2.0, repair: [3.5, 0.55], crew: 2}
+  MEC_TRANS: {name_es: "Transmisión (correas, cadenas y acoples)", name_en: "Drive train (belts, chains, couplings)", category: MEC, specialty: MEC, beta: 1.8, repair: [1.6, 0.50], crew: 1}
+  MEC_GUIA: {name_es: "Guías, bujes y columnas", name_en: "Guides and bushings", category: MEC, specialty: MEC, beta: 1.6, repair: [2.6, 0.55], crew: 2}
+  MEC_HUSI: {name_es: "Husillo", name_en: "Spindle", category: MEC, specialty: MEC, beta: 1.7, repair: [5.5, 0.60], crew: 2}
+  MEC_HERR: {name_es: "Herramental, troquel o molde", name_en: "Tooling, die or mould", category: MEC, specialty: MEC, beta: 1.3, repair: [1.4, 0.60], crew: 1}
+  MEC_BANDA: {name_es: "Banda y rodillos", name_en: "Belt and rollers", category: MEC, specialty: MEC, beta: 1.9, repair: [1.8, 0.50], crew: 2}
+  MEC_FRENO: {name_es: "Freno y embrague", name_en: "Brake and clutch", category: MEC, specialty: MEC, beta: 1.7, repair: [3.0, 0.55], crew: 2}
+  LUB_SIST: {name_es: "Sistema de lubricación", name_en: "Lubrication system", category: MEC, specialty: MEC, beta: 1.4, repair: [1.0, 0.50], crew: 1}
+  EST_ESTR: {name_es: "Estructura, guardas y seguridad", name_en: "Frame, guards and safety", category: MEC, specialty: MEC, beta: 1.0, repair: [1.2, 0.60], crew: 1}
+  ELE_MOTOR: {name_es: "Motor eléctrico", name_en: "Electric motor", category: ELE, specialty: ELE, beta: 1.4, repair: [3.6, 0.60], crew: 2}
+  ELE_VARI: {name_es: "Variador de frecuencia", name_en: "Variable frequency drive", category: ELE, specialty: ELE, beta: 1.0, repair: [2.2, 0.65], crew: 1}
+  ELE_CONT: {name_es: "Contactores, relés y protecciones", name_en: "Contactors, relays and protections", category: ELE, specialty: ELE, beta: 1.1, repair: [0.9, 0.55], crew: 1}
+  ELE_RESI: {name_es: "Resistencias y termocuplas", name_en: "Heaters and thermocouples", category: ELE, specialty: ELE, beta: 1.6, repair: [1.3, 0.50], crew: 1}
+  ELE_CABL: {name_es: "Cableado y conexiones", name_en: "Wiring and connections", category: ELE, specialty: ELE, beta: 1.0, repair: [1.2, 0.65], crew: 1}
+  BAT_TRAC: {name_es: "Batería y sistema de tracción", name_en: "Battery and traction system", category: ELE, specialty: ELE, beta: 1.6, repair: [2.0, 0.55], crew: 1}
+  CTL_PLC: {name_es: "PLC y módulos", name_en: "PLC and modules", category: CTL, specialty: INS, beta: 1.0, repair: [1.8, 0.70], crew: 1}
+  CTL_SENS: {name_es: "Sensores y finales de carrera", name_en: "Sensors and limit switches", category: CTL, specialty: INS, beta: 1.1, repair: [0.7, 0.55], crew: 1}
+  CTL_HMI: {name_es: "HMI y comunicaciones", name_en: "HMI and communications", category: CTL, specialty: INS, beta: 1.0, repair: [1.4, 0.70], crew: 1}
+  CTL_SERVO: {name_es: "Servomotores y drives", name_en: "Servo motors and drives", category: CTL, specialty: INS, beta: 1.0, repair: [2.8, 0.65], crew: 1}
+  NEU_CIL: {name_es: "Cilindros y válvulas neumáticas", name_en: "Pneumatic cylinders and valves", category: NEU, specialty: MEC, beta: 1.5, repair: [1.0, 0.50], crew: 1}
+  NEU_FUGA: {name_es: "Red de aire y unidad de mantenimiento", name_en: "Air lines and FRL unit", category: NEU, specialty: MEC, beta: 1.3, repair: [0.6, 0.50], crew: 1}
+  TER_QUEM: {name_es: "Quemador y tren de gas", name_en: "Burner and gas train", category: TER, specialty: INS, beta: 1.3, repair: [2.4, 0.60], crew: 1}
+  TER_INTC: {name_es: "Intercambiador, bombas y tuberías", name_en: "Heat exchanger, pumps and piping", category: TER, specialty: MEC, beta: 1.6, repair: [3.0, 0.55], crew: 2}
+  TER_REFR: {name_es: "Circuito de refrigeración", name_en: "Refrigeration circuit", category: TER, specialty: MEC, beta: 1.4, repair: [3.4, 0.60], crew: 2}
+  COM_AIRE: {name_es: "Unidad compresora y separador", name_en: "Air end and separator", category: MEC, specialty: MEC, beta: 1.7, repair: [4.5, 0.55], crew: 2}
+
+# Asset classes. components: {component: [eta_hours, p_stop]}
+#   eta_hours = Weibull characteristic life in operating hours; p_stop = share of failures that stop the machine.
+# pm = preventive plans: [plan_code, interval_days, hours (median), stops_machine, effectiveness]
+#   effectiveness = fraction of the accumulated "age" removed from wear-out components when the PM is done.
+asset_classes:
+  PH:
+    name_es: "Prensa hidráulica"
+    name_en: "Hydraulic press"
+    area: EST
+    count: 10
+    criticality: [A, A, A, A, B, B, B, B, B, C]
+    components: {HID_BOMBA: [2600, 0.90], HID_SELLOS: [1500, 0.75], HID_MANG: [1300, 0.70], HID_VALV: [1800, 0.80], ELE_MOTOR: [6000, 0.95], ELE_CONT: [2500, 0.80], CTL_SENS: [1400, 0.60], CTL_PLC: [5000, 0.90], MEC_HERR: [900, 0.50], MEC_GUIA: [3200, 0.60], EST_ESTR: [4000, 0.20]}
+    pm: [[INSP, 14, 0.75, false, 0.05], [MENS, 28, 2.5, true, 0.25], [TRIM, 91, 6.0, true, 0.45], [ANUAL, 365, 22.0, true, 0.80]]
+  TR:
+    name_es: "Troqueladora mecánica"
+    name_en: "Mechanical stamping press"
+    area: EST
+    count: 4
+    criticality: [A, A, B, B]
+    components: {MEC_FRENO: [2200, 0.90], MEC_RODA: [4200, 0.90], MEC_TRANS: [2600, 0.80], MEC_HERR: [800, 0.50], LUB_SIST: [1800, 0.40], ELE_MOTOR: [6500, 0.95], ELE_CONT: [2600, 0.80], CTL_SENS: [1500, 0.60], NEU_CIL: [1700, 0.60], EST_ESTR: [3800, 0.20]}
+    pm: [[INSP, 14, 0.75, false, 0.05], [MENS, 28, 2.5, true, 0.25], [TRIM, 91, 6.0, true, 0.45], [ANUAL, 365, 20.0, true, 0.80]]
+  IN:
+    name_es: "Inyectora de plástico"
+    name_en: "Injection moulding machine"
+    area: INY
+    count: 10
+    criticality: [A, A, A, A, B, B, B, B, B, C]
+    components: {HID_BOMBA: [2800, 0.90], HID_SELLOS: [1900, 0.75], HID_MANG: [1500, 0.70], HID_VALV: [2000, 0.80], ELE_RESI: [900, 0.55], ELE_MOTOR: [6500, 0.95], ELE_CONT: [2400, 0.80], CTL_SENS: [1500, 0.60], CTL_PLC: [4500, 0.90], CTL_HMI: [5000, 0.60], MEC_HERR: [850, 0.50], MEC_GUIA: [3400, 0.60], TER_REFR: [3000, 0.50]}
+    pm: [[INSP, 14, 0.75, false, 0.05], [MENS, 28, 3.0, true, 0.25], [TRIM, 91, 6.0, true, 0.45], [ANUAL, 365, 24.0, true, 0.80]]
+  CN:
+    name_es: "Centro de mecanizado CNC"
+    name_en: "CNC machining centre"
+    area: MEC
+    count: 8
+    criticality: [A, A, A, B, B, B, B, C]
+    components: {MEC_HUSI: [4200, 0.95], MEC_GUIA: [2600, 0.70], LUB_SIST: [1500, 0.40], CTL_SERVO: [3200, 0.90], CTL_SENS: [1300, 0.60], CTL_PLC: [4200, 0.90], CTL_HMI: [4500, 0.60], ELE_CONT: [2600, 0.80], ELE_CABL: [3000, 0.60], NEU_CIL: [1500, 0.60], MEC_HERR: [800, 0.45], TER_REFR: [2400, 0.40]}
+    pm: [[INSP, 14, 0.75, false, 0.05], [MENS, 28, 2.5, true, 0.25], [TRIM, 91, 5.0, true, 0.45], [ANUAL, 365, 18.0, true, 0.80]]
+  TO:
+    name_es: "Torno CNC"
+    name_en: "CNC lathe"
+    area: MEC
+    count: 4
+    criticality: [A, B, B, C]
+    components: {MEC_HUSI: [4600, 0.95], MEC_GUIA: [2800, 0.70], LUB_SIST: [1600, 0.40], CTL_SERVO: [3400, 0.90], CTL_SENS: [1400, 0.60], CTL_PLC: [4400, 0.90], ELE_CONT: [2700, 0.80], HID_VALV: [2600, 0.70], MEC_HERR: [850, 0.45], TER_REFR: [2600, 0.40]}
+    pm: [[INSP, 14, 0.75, false, 0.05], [MENS, 28, 2.5, true, 0.25], [TRIM, 91, 5.0, true, 0.45], [ANUAL, 365, 18.0, true, 0.80]]
+  HO:
+    name_es: "Horno de curado"
+    name_en: "Curing oven"
+    area: PIN
+    count: 3
+    criticality: [A, A, B]
+    components: {TER_QUEM: [1500, 0.85], ELE_RESI: [1700, 0.60], ELE_MOTOR: [5000, 0.90], MEC_RODA: [3600, 0.85], MEC_TRANS: [2400, 0.80], CTL_SENS: [1200, 0.55], CTL_PLC: [4500, 0.90], ELE_CONT: [2400, 0.80], EST_ESTR: [3000, 0.20]}
+    pm: [[INSP, 14, 1.0, false, 0.05], [MENS, 28, 3.0, true, 0.25], [TRIM, 91, 7.0, true, 0.45], [ANUAL, 365, 26.0, true, 0.80]]
+  CP:
+    name_es: "Cabina de pintura"
+    name_en: "Paint booth"
+    area: PIN
+    count: 2
+    criticality: [A, B]
+    components: {ELE_MOTOR: [4500, 0.90], MEC_RODA: [3200, 0.85], MEC_TRANS: [2200, 0.80], NEU_CIL: [1300, 0.60], NEU_FUGA: [1100, 0.35], CTL_SENS: [1300, 0.55], ELE_VARI: [4200, 0.90], TER_INTC: [2600, 0.60], EST_ESTR: [2800, 0.20]}
+    pm: [[INSP, 14, 1.0, false, 0.05], [MENS, 28, 3.0, true, 0.25], [TRIM, 91, 6.0, true, 0.45], [ANUAL, 365, 20.0, true, 0.80]]
+  LV:
+    name_es: "Lavadora industrial de piezas"
+    name_en: "Industrial parts washer"
+    area: PIN
+    count: 2
+    criticality: [B, C]
+    components: {TER_INTC: [1900, 0.70], ELE_RESI: [1500, 0.60], ELE_MOTOR: [5200, 0.90], MEC_TRANS: [2400, 0.80], CTL_SENS: [1300, 0.55], ELE_CONT: [2400, 0.80], EST_ESTR: [3000, 0.20]}
+    pm: [[INSP, 14, 0.75, false, 0.05], [MENS, 28, 2.0, true, 0.25], [TRIM, 91, 5.0, true, 0.45], [ANUAL, 365, 14.0, true, 0.80]]
+  BT:
+    name_es: "Banda transportadora"
+    name_en: "Conveyor"
+    area: ENS
+    count: 8
+    criticality: [A, A, B, B, B, B, C, C]
+    components: {MEC_BANDA: [1900, 0.85], MEC_RODA: [3000, 0.85], MEC_TRANS: [2200, 0.80], ELE_MOTOR: [5500, 0.95], ELE_VARI: [4500, 0.90], CTL_SENS: [1300, 0.60], ELE_CONT: [2600, 0.80], EST_ESTR: [3200, 0.20]}
+    pm: [[INSP, 14, 0.5, false, 0.05], [MENS, 28, 1.5, true, 0.25], [TRIM, 91, 4.0, true, 0.45], [ANUAL, 365, 12.0, true, 0.80]]
+  RS:
+    name_es: "Robot de soldadura"
+    name_en: "Welding robot"
+    area: ENS
+    count: 4
+    criticality: [A, A, B, B]
+    components: {CTL_SERVO: [3000, 0.90], CTL_PLC: [4000, 0.90], CTL_SENS: [1200, 0.60], CTL_HMI: [4200, 0.60], ELE_CABL: [2000, 0.70], MEC_HERR: [750, 0.50], NEU_CIL: [1400, 0.60], TER_REFR: [2400, 0.50], EST_ESTR: [3200, 0.20]}
+    pm: [[INSP, 14, 0.75, false, 0.05], [MENS, 28, 2.0, true, 0.25], [TRIM, 91, 5.0, true, 0.45], [ANUAL, 365, 16.0, true, 0.80]]
+  CO:
+    name_es: "Compresor de tornillo"
+    name_en: "Screw compressor"
+    area: SER
+    count: 4
+    criticality: [A, A, B, B]
+    components: {COM_AIRE: [5200, 0.95], ELE_MOTOR: [6000, 0.95], MEC_RODA: [4200, 0.90], MEC_TRANS: [2600, 0.80], TER_INTC: [2400, 0.60], CTL_SENS: [1500, 0.55], ELE_CONT: [2500, 0.80], NEU_FUGA: [1200, 0.25], LUB_SIST: [1700, 0.50]}
+    pm: [[INSP, 14, 0.5, false, 0.05], [MENS, 28, 2.0, true, 0.25], [TRIM, 91, 5.0, true, 0.45], [ANUAL, 365, 16.0, true, 0.80]]
+  CA:
+    name_es: "Caldera"
+    name_en: "Boiler"
+    area: SER
+    count: 2
+    criticality: [A, B]
+    components: {TER_QUEM: [1600, 0.85], TER_INTC: [2200, 0.70], CTL_SENS: [1200, 0.60], CTL_PLC: [4500, 0.90], ELE_MOTOR: [5500, 0.90], ELE_CONT: [2400, 0.80], EST_ESTR: [3000, 0.20]}
+    pm: [[INSP, 14, 1.0, false, 0.05], [MENS, 28, 3.0, true, 0.25], [TRIM, 91, 8.0, true, 0.45], [ANUAL, 365, 30.0, true, 0.80]]
+  CH:
+    name_es: "Chiller"
+    name_en: "Chiller"
+    area: SER
+    count: 3
+    criticality: [A, B, B]
+    components: {TER_REFR: [2000, 0.80], ELE_MOTOR: [5500, 0.95], TER_INTC: [2400, 0.65], CTL_SENS: [1300, 0.55], ELE_CONT: [2400, 0.80], CTL_PLC: [4500, 0.90]}
+    pm: [[INSP, 14, 0.5, false, 0.05], [MENS, 28, 2.0, true, 0.25], [TRIM, 91, 5.0, true, 0.45], [ANUAL, 365, 14.0, true, 0.80]]
+  TE:
+    name_es: "Torre de enfriamiento"
+    name_en: "Cooling tower"
+    area: SER
+    count: 2
+    criticality: [B, B]
+    components: {ELE_MOTOR: [5000, 0.90], MEC_RODA: [3200, 0.85], MEC_TRANS: [2000, 0.80], TER_INTC: [2000, 0.55], CTL_SENS: [1500, 0.50], EST_ESTR: [2600, 0.20]}
+    pm: [[INSP, 14, 0.5, false, 0.05], [MENS, 28, 1.5, true, 0.25], [TRIM, 91, 4.0, true, 0.45], [ANUAL, 365, 12.0, true, 0.80]]
+  PG:
+    name_es: "Puente grúa"
+    name_en: "Overhead crane"
+    area: EST
+    count: 3
+    criticality: [A, B, B]
+    components: {MEC_FRENO: [2400, 0.90], MEC_TRANS: [2400, 0.80], MEC_RODA: [3600, 0.85], ELE_MOTOR: [5500, 0.95], ELE_CONT: [2000, 0.85], ELE_CABL: [2200, 0.70], CTL_SENS: [1500, 0.65], EST_ESTR: [3000, 0.30]}
+    pm: [[INSP, 14, 0.75, false, 0.05], [MENS, 28, 2.0, true, 0.25], [TRIM, 91, 5.0, true, 0.45], [ANUAL, 365, 14.0, true, 0.80]]
+  MC:
+    name_es: "Montacargas eléctrico"
+    name_en: "Electric forklift"
+    area: LOG
+    count: 4
+    criticality: [B, B, C, C]
+    components: {BAT_TRAC: [1500, 0.80], HID_MANG: [1600, 0.60], HID_SELLOS: [2200, 0.60], MEC_FRENO: [2200, 0.85], ELE_CONT: [2000, 0.80], CTL_SENS: [1700, 0.50], EST_ESTR: [2400, 0.25]}
+    pm: [[INSP, 14, 0.5, false, 0.05], [MENS, 28, 1.5, true, 0.25], [TRIM, 91, 4.0, true, 0.45], [ANUAL, 365, 10.0, true, 0.80]]
+
+calibration:
+  eta_multiplier: 1.0          # > 1 = fewer failures everywhere
+  asset_frailty_sigma: 0.22    # lognormal spread of reliability between identical machines
+  age_penalty_per_year: 0.012  # eta is reduced by this fraction per year of machine age
+  nonstop_repair_delay_hours: [30, 0.9]   # minor defects wait for a window (lognormal median, sigma)
+
+# --------------------------------------------------------------------------------------------
+# Patterns planted on purpose so the analysis has something true to find (see docs/SIMULADOR.md)
+stories:
+  bad_actors:                  # eta multiplier (<1 = fails more) for an asset and component category
+    - {asset: PH-07, category: HID, multiplier: 0.38, until: "2026-03-15", after_multiplier: 1.30, note: "Rediseño del sistema de sellos"}
+    - {asset: IN-04, category: CTL, multiplier: 0.45}
+    - {asset: BT-05, category: MEC, multiplier: 0.55}
+    - {asset: CO-02, category: MEC, multiplier: 0.40}
+  pm_compliance_drop:          # staffing gap: preventive work is postponed or skipped in one area
+    area: INY
+    from: "2025-06-01"
+    to: "2025-09-30"
+    on_time: 0.35
+    skipped: 0.45
+  stockout:                    # spare parts of one category are often out of stock
+    category: HID
+    from: "2025-03-01"
+    to: "2025-05-31"
+    probability: 0.38
+  poor_repairs:                # hoses crimped in-house with the wrong die: the repair fails again within days
+    component: HID_MANG
+    probability: 0.35
+    hours_to_repeat: [4, 90]   # operating hours until the repeat failure (uniform)
+  night_shift:                 # fewer technicians at night
+    response_multiplier: 1.9
+    repair_multiplier: 1.15
+
+pm_compliance:                 # normal behaviour of the preventive plan
+  on_time: 0.86
+  skipped: 0.04
+  late_days: [6, 0.8]          # lognormal median days late, sigma
+  tolerance_days: {INSP: 3, MENS: 7, TRIM: 14, ANUAL: 30}
+  # a skipped PM shortens the life of every component of that machine by this fraction (dirt, loose
+  # connections, low oil level) until the next monthly, quarterly or annual PM is actually done
+  skip_life_penalty: {INSP: 0.0, MENS: 0.12, TRIM: 0.18, floor: 0.60}
+
+predictive:                    # monthly condition-monitoring route on A and B assets
+  interval_days: 30
+  hours: 0.6
+  detect_probability: 0.30     # chance to catch a wear-out component whose age is beyond the threshold
+  age_threshold: 0.75          # fraction of eta
+  categories: [MEC, HID, ELE]
+
+response:                      # minutes from the report to the start of the repair (lognormal median, sigma)
+  P1: [14, 0.55]
+  P2: [32, 0.65]
+stock:
+  base_stockout_probability: 0.06
+  local_wait_hours: [16, 0.75]       # lognormal median, sigma
+  import_probability: 0.12           # share of stock-outs that need an imported part
+  import_wait_hours: [130, 0.45]
+external_service:
+  probability: 0.045
+  cost: [1900000, 0.9]               # lognormal median COP, sigma
+
+labour:
+  rates_per_hour: {MEC: 19500, ELE: 21500, INS: 26000}
+  overtime_multiplier: 1.25          # Sundays and holidays
+  crews:                             # three crews rotate weekly T1 -> T2 -> T3; day staff works T1 Monday to Friday
+    A: {MEC: 3, ELE: 2}
+    B: {MEC: 3, ELE: 2}
+    C: {MEC: 3, ELE: 1}
+    DAY: {INS: 2, MEC: 1}
+
+improvements_per_year: 55
+open_backlog:                         # low-priority work left open at the export date
+  minor_corrective_open_share: 0.045
+  improvement_open_share: 0.30
+
+# --------------------------------------------------------------------------------------------
+# Errors injected into the raw exports (what a real CMMS export looks like)
+dirty:
+  duplicate_rows: 0.012
+  asset_code_variant: 0.050
+  asset_code_unknown: 0.004
+  swapped_dates: 0.008
+  wrong_year_finish: 0.003
+  missing_finish_closed: 0.015
+  blank_component: 0.12
+  generic_description: 0.08
+  description_other_component: 0.05   # the text names another component than the one coded
+  typo_in_description: 0.10
+  emergency_logged_as_preventive: 0.02
+  technician_name_variant: 0.25
+  labour_hours_odd_format: 0.06
+  parts_without_order: 0.04
+  parts_order_typo: 0.02
+  parts_duplicate_line: 0.015
+  parts_return_line: 0.01
+  stops_missing: 0.07
+  stops_miscoded: 0.05
+  stops_duplicate: 0.01

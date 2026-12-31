@@ -1,0 +1,46 @@
+table dim_failure_mode
+	lineageTag: c60f8657-807a-5c9f-91c9-fb1d695c3f70
+
+	column failure_mode_id
+		dataType: string
+		lineageTag: 8fbd3153-b850-5b75-8e43-fa75dc748afb
+		summarizeBy: none
+		sourceColumn: failure_mode_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column failure_mode_name_es
+		dataType: string
+		lineageTag: 545bce36-6446-5433-9a94-d0ec72521d18
+		summarizeBy: none
+		sourceColumn: failure_mode_name_es
+
+		annotation SummarizationSetBy = Automatic
+
+	column failure_mode_name_en
+		dataType: string
+		lineageTag: 910c2385-e967-51d7-bccb-29bb159c76d7
+		summarizeBy: none
+		sourceColumn: failure_mode_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_failure_mode = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\dim_failure_mode.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"failure_mode_id", type text},
+				            {"failure_mode_name_es", type text},
+				            {"failure_mode_name_en", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

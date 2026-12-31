@@ -1,0 +1,22 @@
+rule_id,source_name,rule_name,action_taken
+R01,Órdenes de trabajo,Filas que no son órdenes,Se descarta el pie de página del reporte ('Total registros').
+R02,Órdenes de trabajo,Órdenes duplicadas,Se conserva una fila por orden: la cerrada y con fecha de fin tiene prioridad.
+R03,Órdenes de trabajo,Código de equipo con otro formato,"Se normaliza a XX-00 (mayúsculas, guion y dos dígitos)."
+R04,Órdenes de trabajo,Equipo escrito por nombre,Se resuelve con la tabla de alias de equipos.
+R05,Órdenes de trabajo,Equipo no identificable,"La orden se conserva con equipo DESCONOCIDO: suma en costos, no en indicadores por equipo."
+R06,Órdenes de trabajo,Fechas de inicio y fin invertidas,Se intercambian.
+R07,Órdenes de trabajo,Fecha de fin con el año equivocado,Se resta un año cuando la duración supera 300 días y al corregir sigue siendo válida.
+R08,Órdenes de trabajo,Orden cerrada sin fecha de fin,Se imputa con el fin del paro de producción asociado o con inicio + horas hombre / técnicos.
+R09,Órdenes de trabajo,Correctivo sin componente,Se infiere por palabras clave de la descripción; si no hay coincidencia queda SIN_CLASIFICAR.
+R10,Órdenes de trabajo,Correctivo sin modo de falla,Se infiere por palabras clave de la descripción; si no hay coincidencia queda SIN_CLASIFICAR.
+R11,Órdenes de trabajo,Emergencia registrada como preventivo,Se reclasifica: un preventivo sin plan y con fecha de reporte es un correctivo.
+R12,Órdenes de trabajo,Nombre de técnico con variantes,Se resuelve con la tabla de alias de técnicos.
+R13,Órdenes de trabajo,Horas hombre en otro formato,"Se convierten a horas decimales ('2h30', '150 min', '2:30')."
+R14,Consumo de repuestos,Líneas de repuestos duplicadas,"Se elimina la copia exacta (misma orden, repuesto, fecha y cantidad)."
+R15,Consumo de repuestos,Devoluciones al almacén,Se netean contra la salida de la misma orden y repuesto.
+R16,Consumo de repuestos,Número de orden mal escrito,"Se normaliza (mayúsculas, guiones y seis dígitos)."
+R17,Consumo de repuestos,Salida sin orden o con orden inexistente,"El costo se conserva como 'sin orden': suma en el total de la planta, no en un equipo."
+R18,Paros de producción,Paros duplicados,Se elimina la copia exacta.
+R19,Paros de producción,Paro de mantenimiento sin orden de trabajo,Se reporta en la conciliación entre producción y mantenimiento.
+R20,Equipos,Equipos duplicados o sin criticidad,Se conserva la primera fila de cada código; la criticidad vacía queda como ND.
+R21,Órdenes de trabajo,Orden con paro de máquina sin registro en producción,Se reporta en la conciliación entre producción y mantenimiento.

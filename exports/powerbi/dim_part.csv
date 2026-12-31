@@ -1,0 +1,92 @@
+part_code,part_description,part_family,unit_cost_2024,lead_time_days,is_imported
+HID-1001,Bomba de engranajes 21 L/min,HID,3250000.0,12,true
+HID-1002,Acople flexible bomba-motor,HID,285000.0,3,false
+HID-1003,Filtro de succión,HID,96000.0,2,false
+HID-1101,Kit de sellos cilindro principal,HID,465000.0,5,false
+HID-1102,O-ring surtido (bolsa),HID,22000.0,1,false
+HID-1201,Manguera hidráulica R2 1/2 in (m),HID,68000.0,1,false
+HID-1202,Racor JIC 1/2 in,HID,31000.0,1,false
+HID-1301,Válvula direccional 4/3 CETOP 5,HID,1680000.0,10,true
+HID-1302,Bobina solenoide 24 Vcc,HID,215000.0,3,false
+HID-1303,Válvula de alivio,HID,740000.0,8,true
+MEC-2001,Rodamiento 6310 2RS,MEC,142000.0,1,false
+MEC-2002,Rodamiento 22216 EK,MEC,690000.0,4,false
+MEC-2003,Retenedor 60x80x10,MEC,28000.0,1,false
+MEC-2101,Correa en V B-68,MEC,58000.0,1,false
+MEC-2102,Cadena de rodillos 80-1 (m),MEC,124000.0,2,false
+MEC-2103,Acople de mandíbula L-110,MEC,198000.0,3,false
+MEC-2201,Buje de bronce guía,MEC,385000.0,6,false
+MEC-2202,Patín lineal HGH25,MEC,520000.0,9,true
+MEC-2301,Rodamientos de husillo de precisión (par),MEC,4800000.0,15,true
+MEC-2302,Correa dentada de husillo,MEC,410000.0,6,true
+MEC-2303,Cartucho de husillo reconstruido,MEC,18500000.0,25,true
+MEC-2401,Punzón o inserto de troquel,MEC,330000.0,7,false
+MEC-2402,Resorte de troquel,MEC,46000.0,2,false
+MEC-2403,Expulsor de molde,MEC,88000.0,4,false
+MEC-2501,Banda PVC 600 mm (m),MEC,176000.0,4,false
+MEC-2502,Rodillo de carga,MEC,215000.0,3,false
+MEC-2503,Grapas para banda (caja),MEC,92000.0,2,false
+MEC-2601,Juego de pastillas de freno,MEC,540000.0,6,false
+MEC-2602,Disco de embrague,MEC,1350000.0,12,true
+MEC-2603,Electroválvula freno-embrague,MEC,890000.0,10,true
+LUB-9001,Aceite hidráulico ISO 68 (galón),LUB,148000.0,1,false
+LUB-9002,Grasa EP2 (kg),LUB,38000.0,1,false
+LUB-9003,Bomba de lubricación centralizada,LUB,1150000.0,10,true
+LUB-9004,Distribuidor progresivo,LUB,360000.0,7,true
+EST-3001,Guarda de seguridad (lámina),EST,240000.0,4,false
+EST-3002,Tornillería surtida (kg),EST,26000.0,1,false
+EST-3003,Interruptor de seguridad de puerta,EST,420000.0,6,true
+ELE-4001,Motor trifásico 20 hp,ELE,4600000.0,8,false
+ELE-4002,Rodamiento de motor 6309 ZZ,ELE,118000.0,1,false
+ELE-4004,Ventilador de motor,ELE,96000.0,3,false
+ELE-4101,Variador de frecuencia 15 kW,ELE,5900000.0,12,true
+ELE-4102,Ventilador de variador,ELE,185000.0,5,true
+ELE-4103,Fusible ultrarrápido,ELE,78000.0,2,false
+ELE-4201,Contactor 65 A bobina 220 V,ELE,238000.0,1,false
+ELE-4202,Relé térmico 48-65 A,ELE,196000.0,1,false
+ELE-4203,Guardamotor 25 A,ELE,268000.0,2,false
+ELE-4204,Relé de interfaz 24 Vcc,ELE,42000.0,1,false
+ELE-4301,Resistencia tipo banda 800 W,ELE,164000.0,3,false
+ELE-4302,Termocupla tipo J,ELE,87000.0,2,false
+ELE-4303,Relé de estado sólido 40 A,ELE,152000.0,2,false
+ELE-4401,Cable de control 12x18 AWG (m),ELE,14500.0,1,false
+ELE-4402,Conector industrial multipolar,ELE,265000.0,5,true
+ELE-4403,Terminales y borneras (surtido),ELE,48000.0,1,false
+ELE-4501,Batería de tracción 48 V,ELE,14200000.0,20,true
+ELE-4502,Contactor de tracción,ELE,520000.0,6,true
+ELE-4503,Tarjeta de control del cargador,ELE,1250000.0,14,true
+CTL-5001,Módulo de entradas digitales,CTL,1150000.0,9,true
+CTL-5002,Módulo de salidas a relé,CTL,1280000.0,9,true
+CTL-5003,CPU de PLC compacta,CTL,3900000.0,12,true
+CTL-5004,Fuente 24 Vcc 10 A,CTL,470000.0,3,false
+CTL-5101,Sensor inductivo M18,CTL,136000.0,2,false
+CTL-5102,Final de carrera industrial,CTL,172000.0,2,false
+CTL-5103,Transductor de presión 4-20 mA,CTL,780000.0,8,true
+CTL-5104,Sensor fotoeléctrico,CTL,310000.0,4,false
+CTL-5201,Pantalla HMI de 7 in,CTL,4100000.0,14,true
+CTL-5202,Switch Ethernet industrial,CTL,890000.0,7,true
+CTL-5203,Cable de comunicación (m),CTL,19000.0,1,false
+CTL-5301,Servodrive 2 kW,CTL,7800000.0,18,true
+CTL-5302,Encoder incremental,CTL,1450000.0,10,true
+CTL-5303,Cable de potencia de servo,CTL,620000.0,8,true
+NEU-6001,Cilindro neumático ISO 63x100,NEU,430000.0,4,false
+NEU-6002,Electroválvula 5/2 1/4 in,NEU,245000.0,2,false
+NEU-6003,Kit de sellos de cilindro neumático,NEU,74000.0,2,false
+NEU-6101,Manguera de poliuretano 8 mm (m),NEU,5800.0,1,false
+NEU-6102,Racor rápido 8 mm,NEU,9500.0,1,false
+NEU-6103,Unidad de mantenimiento FRL 1/2 in,NEU,385000.0,3,false
+TER-7001,Electrodo de ignición,TER,126000.0,3,false
+TER-7002,Sensor de llama UV,TER,940000.0,10,true
+TER-7003,Válvula solenoide de gas,TER,1060000.0,9,true
+TER-7004,Controlador de llama,TER,2350000.0,14,true
+TER-7101,Sello mecánico de bomba,TER,365000.0,4,false
+TER-7102,Empaque de intercambiador,TER,210000.0,5,false
+TER-7103,Válvula de bola 2 in,TER,290000.0,2,false
+TER-7201,Refrigerante R-134a (kg),TER,62000.0,2,false
+TER-7202,Filtro deshidratador,TER,148000.0,3,false
+TER-7203,Bomba de refrigerante de corte,TER,980000.0,7,false
+COM-8001,Kit de separador aire-aceite,COM,870000.0,7,true
+COM-8002,Válvula de admisión de compresor,COM,1950000.0,12,true
+COM-8003,Aceite de compresor (galón),COM,265000.0,2,false
+COM-8004,Filtro de aire de compresor,COM,235000.0,2,false
+PMK-0001,Kit de filtros para preventivo,PMK,180000.0,2,false

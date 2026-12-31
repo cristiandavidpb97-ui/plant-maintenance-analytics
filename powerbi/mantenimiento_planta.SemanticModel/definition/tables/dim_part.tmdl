@@ -1,0 +1,75 @@
+table dim_part
+	lineageTag: 49d0e803-7dba-50db-9b64-1d7c9e8c637a
+
+	column part_code
+		dataType: string
+		lineageTag: eb54bbce-ff1d-5830-af42-c6c20624bd21
+		summarizeBy: none
+		sourceColumn: part_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_description
+		dataType: string
+		lineageTag: 4ba2c9cb-2e84-5916-9235-ead861286a0b
+		summarizeBy: none
+		sourceColumn: part_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_family
+		dataType: string
+		lineageTag: c8579429-66f9-5898-860b-a0a8165981d2
+		summarizeBy: none
+		sourceColumn: part_family
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost_2024
+		dataType: decimal
+		formatString: #,0
+		lineageTag: c1b852cc-e6a7-5ce7-aad1-c7aa1619c299
+		summarizeBy: none
+		sourceColumn: unit_cost_2024
+
+		annotation SummarizationSetBy = User
+
+	column lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: a4f6253e-e01f-5913-a0f6-289591fc6bdc
+		summarizeBy: none
+		sourceColumn: lead_time_days
+
+		annotation SummarizationSetBy = User
+
+	column is_imported
+		dataType: boolean
+		lineageTag: fcd4eea2-17ec-5f88-83b5-37e5f55e99ff
+		summarizeBy: none
+		sourceColumn: is_imported
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_part = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\dim_part.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"part_code", type text},
+				            {"part_description", type text},
+				            {"part_family", type text},
+				            {"unit_cost_2024", Currency.Type},
+				            {"lead_time_days", Int64.Type},
+				            {"is_imported", type logical}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

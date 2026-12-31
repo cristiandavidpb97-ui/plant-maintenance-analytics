@@ -1,0 +1,242 @@
+table Medidas
+	lineageTag: 6d38b6c6-5925-5df3-a245-99cb5eb15338
+
+	measure 'Órdenes' = COUNTROWS ( fct_work_orders )
+		formatString: #,0
+		displayFolder: Confiabilidad
+		lineageTag: 142de61a-7d7a-5e06-8ed1-2df58981af5c
+
+	measure Fallas = CALCULATE ( COUNTROWS ( fct_work_orders ), fct_work_orders[is_failure] = TRUE () )
+		formatString: #,0
+		displayFolder: Confiabilidad
+		lineageTag: 8a297998-6f94-5248-a453-b1133c181b7a
+
+	measure 'Horas programadas' = SUM ( fct_asset_shift[scheduled_hours] )
+		formatString: #,0
+		displayFolder: Confiabilidad
+		lineageTag: cf12df4c-85b0-515f-8866-27ee79fb30e8
+
+	measure 'Horas de operación' = SUM ( fct_asset_shift[operating_hours] )
+		formatString: #,0
+		displayFolder: Confiabilidad
+		lineageTag: de9e68f9-3182-5c4c-b6d4-e868a8d1d23f
+
+	measure 'Horas de paro no programado' = SUM ( fct_asset_shift[unplanned_down_hours] )
+		formatString: #,0
+		displayFolder: Confiabilidad
+		lineageTag: d703059d-d86e-5cb4-87b2-81998e48ee55
+
+	measure 'Horas de paro programado' = SUM ( fct_asset_shift[planned_down_hours] )
+		formatString: #,0
+		displayFolder: Confiabilidad
+		lineageTag: c68f59a5-8cb3-57b9-b4f3-e25850673688
+
+	measure Disponibilidad = DIVIDE ( [Horas de operación], [Horas programadas] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Confiabilidad
+		lineageTag: 37bc902c-8781-56b5-9487-3e3b024f4e44
+
+	measure 'Tiempo perdido por mantenimiento' = DIVIDE ( [Horas de paro no programado] + [Horas de paro programado], [Horas programadas] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Confiabilidad
+		lineageTag: ecd86e81-4aa5-560b-bb2d-f510c9d4b040
+
+	measure 'MTBF (h)' = DIVIDE ( [Horas de operación], [Fallas] )
+		formatString: #,0
+		displayFolder: Confiabilidad
+		lineageTag: 7f9ea3c6-7d88-51d8-808e-f5b95c73aaaf
+
+	measure 'MTBF 3 meses (h)' =
+			VAR ultimo_dia = MAX ( dim_date[date_day] )
+			VAR periodo = DATESINPERIOD ( dim_date[date_day], ultimo_dia, -3, MONTH )
+			RETURN
+			    CALCULATE ( DIVIDE ( [Horas de operación], [Fallas] ), periodo )
+		formatString: #,0
+		displayFolder: Confiabilidad
+		lineageTag: ce16d07a-4d5d-59d0-be72-f97065c48238
+
+	measure 'MTTR (h)' = CALCULATE ( AVERAGE ( fct_work_orders[repair_hours] ), fct_work_orders[is_failure] = TRUE () )
+		formatString: #,0.0
+		displayFolder: Confiabilidad
+		lineageTag: 8ed2a8e1-182a-5cba-b1be-c3322fb6ce70
+
+	measure 'Mediana de reparación (h)' = CALCULATE ( MEDIAN ( fct_work_orders[repair_hours] ), fct_work_orders[is_failure] = TRUE () )
+		formatString: #,0.0
+		displayFolder: Confiabilidad
+		lineageTag: fbe4118d-9e0c-58b3-9877-04bbe14e4a9d
+
+	measure 'Mediana de respuesta (min)' = 60 * CALCULATE ( MEDIAN ( fct_work_orders[response_hours] ), fct_work_orders[is_failure] = TRUE () )
+		formatString: #,0
+		displayFolder: Confiabilidad
+		lineageTag: 0a749fb8-6b9f-5022-a4b5-7def74127bc3
+
+	measure 'Fallas por 1.000 h' = DIVIDE ( 1000 * [Fallas], [Horas de operación] )
+		formatString: #,0.00
+		displayFolder: Confiabilidad
+		lineageTag: 99f14c8c-7577-5695-8aea-23d2939da578
+
+	measure 'Fallas repetidas' =
+			CALCULATE (
+			    COUNTROWS ( fct_work_orders ),
+			    fct_work_orders[is_failure] = TRUE (),
+			    fct_work_orders[is_repeat_failure] = TRUE ()
+			)
+		formatString: #,0
+		displayFolder: Confiabilidad
+		lineageTag: 3ff6108b-f065-59cd-b8ee-9a0fde3bf5bb
+
+	measure '% fallas repetidas' = DIVIDE ( [Fallas repetidas], [Fallas] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Confiabilidad
+		lineageTag: 9f8fcf89-e2d1-53f5-8c1a-871f89009101
+
+	measure 'Horas de producción perdidas por falla' =
+			DIVIDE (
+			    CALCULATE ( SUM ( fct_work_orders[unplanned_downtime_hours] ), fct_work_orders[is_failure] = TRUE () ),
+			    [Fallas]
+			)
+		formatString: #,0.0
+		displayFolder: Confiabilidad
+		lineageTag: ba3b0ec8-d03a-5f44-8485-113ec9228b89
+
+	/// Costo cargado a las órdenes: mano de obra, repuestos y servicios externos. Usa esta medida cuando el visual corte por componente, tipo de orden o técnico.
+	measure 'Costo de las órdenes' = SUM ( fct_work_orders[maintenance_cost] )
+		formatString: #,0
+		displayFolder: Costos
+		lineageTag: a0b8072c-8f5c-5325-9e32-372ae66369b1
+
+	/// Repuestos que salieron del almacén sin una orden válida: plata real que no pertenece a ninguna máquina.
+	measure 'Repuestos sin orden' = CALCULATE ( SUM ( fct_parts_usage[line_cost] ), fct_parts_usage[order_match] <> "OK" )
+		formatString: #,0
+		displayFolder: Costos
+		lineageTag: ee3dd0eb-fc6c-5c16-b4ad-bc5bfcbd8fb4
+
+	/// Costo total de mantenimiento. Úsala para totales por fecha, área o máquina.
+	measure 'Costo de mantenimiento' = [Costo de las órdenes] + [Repuestos sin orden]
+		formatString: #,0
+		displayFolder: Costos
+		lineageTag: aa73712b-4ab1-5fb3-815a-ebff3c53e0f2
+
+	measure 'Costo de mano de obra' = SUM ( fct_work_orders[labour_cost] )
+		formatString: #,0
+		displayFolder: Costos
+		lineageTag: bc7f99e9-602d-598c-b4f9-b9c43c3b0253
+
+	measure 'Costo de repuestos' = SUM ( fct_work_orders[parts_cost] ) + [Repuestos sin orden]
+		formatString: #,0
+		displayFolder: Costos
+		lineageTag: 30f73dec-cba6-5932-a203-6a6bd75113bd
+
+	measure 'Costo de servicios externos' = SUM ( fct_work_orders[external_cost] )
+		formatString: #,0
+		displayFolder: Costos
+		lineageTag: ca6a2d09-ba61-5606-8577-c31273923daf
+
+	measure 'Producción perdida' = SUM ( fct_work_orders[downtime_cost] )
+		formatString: #,0
+		displayFolder: Costos
+		lineageTag: 5c9daf7a-c5f7-5f32-a85a-3b8cd39c0ca6
+
+	measure 'Costo total de las fallas' = [Costo de mantenimiento] + [Producción perdida]
+		formatString: #,0
+		displayFolder: Costos
+		lineageTag: 83a30e77-cb6b-5a71-92db-2435240a87a8
+
+	measure 'Costo por hora operada' = DIVIDE ( [Costo de mantenimiento], [Horas de operación] )
+		formatString: #,0
+		displayFolder: Costos
+		lineageTag: f11d7ea5-c42b-534e-890e-dea4a5881428
+
+	measure 'Horas hombre' = SUM ( fct_work_orders[labour_hours] )
+		formatString: #,0
+		displayFolder: Costos
+		lineageTag: 367889ed-f8e1-5f5b-8e84-c30b56a32cce
+
+	measure '% trabajo reactivo' = DIVIDE ( CALCULATE ( [Horas hombre], dim_order_type[work_group] = "REACTIVO" ), [Horas hombre] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Costos
+		lineageTag: de5b4a4f-e5a2-5d7a-8c0b-f27c4688da6f
+
+	/// Pareto: porcentaje acumulado del costo, de la máquina más costosa a la menos costosa. Funciona en un visual cuyo eje sea dim_asset[asset_id].
+	measure '% acumulado del costo' =
+			VAR costo_actual = [Costo total de las fallas]
+			VAR maquinas =
+			    ADDCOLUMNS ( ALLSELECTED ( dim_asset[asset_id] ), "@costo", [Costo total de las fallas] )
+			VAR acumulado = SUMX ( FILTER ( maquinas, [@costo] >= costo_actual ), [@costo] )
+			VAR total = SUMX ( maquinas, [@costo] )
+			RETURN
+			    IF ( NOT ISBLANK ( costo_actual ), DIVIDE ( acumulado, total ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Costos
+		lineageTag: e793f94f-89d9-5743-b6cf-20e2cf778003
+
+	measure 'Preventivos programados' = CALCULATE ( COUNTROWS ( fct_pm_compliance ), fct_pm_compliance[outcome] <> "PENDIENTE" )
+		formatString: #,0
+		displayFolder: Preventivo y pendientes
+		lineageTag: ec8921bf-1aa2-5d0a-8c80-c68710a4d2a4
+
+	measure 'Preventivos a tiempo' = CALCULATE ( COUNTROWS ( fct_pm_compliance ), fct_pm_compliance[outcome] = "A_TIEMPO" )
+		formatString: #,0
+		displayFolder: Preventivo y pendientes
+		lineageTag: 0c5cae9c-2d74-59e9-bef0-e32c710e8b59
+
+	measure 'Preventivos omitidos' = CALCULATE ( COUNTROWS ( fct_pm_compliance ), fct_pm_compliance[outcome] = "OMITIDO" )
+		formatString: #,0
+		displayFolder: Preventivo y pendientes
+		lineageTag: d26e7806-4edc-5a84-b638-43a5cc824325
+
+	measure 'Cumplimiento del preventivo' = DIVIDE ( [Preventivos a tiempo], [Preventivos programados] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Preventivo y pendientes
+		lineageTag: a5f6f7c5-3dc3-5520-a8e5-449e9bb8fd77
+
+	measure 'Órdenes abiertas' =
+			CALCULATE (
+			    COUNTROWS ( fct_work_orders ),
+			    fct_work_orders[status] IN { "ABIERTA", "EN_ESPERA_REPUESTO" }
+			)
+		formatString: #,0
+		displayFolder: Preventivo y pendientes
+		lineageTag: 71ec3e48-2755-519d-af3f-613b2b857cee
+
+	/// El pendiente es una foto al final de cada semana: no se suma entre semanas, se toma la última.
+	measure 'Órdenes pendientes' =
+			VAR ultima_semana = MAX ( kpi_backlog_week[week_start] )
+			RETURN
+			    CALCULATE ( SUM ( kpi_backlog_week[open_orders] ), kpi_backlog_week[week_start] = ultima_semana )
+		formatString: #,0
+		displayFolder: Preventivo y pendientes
+		lineageTag: 5c1f5f62-6d3d-5507-a0f8-b8c308c56e3d
+
+	measure 'Horas de paro según producción' = SUM ( fct_production_stops[stop_hours] )
+		formatString: #,0
+		displayFolder: Producción
+		lineageTag: 3ff1b211-d46c-5754-acc5-820d35cfa36c
+
+	measure '% del tiempo perdido' =
+			DIVIDE (
+			    [Horas de paro según producción],
+			    CALCULATE (
+			        [Horas de paro según producción],
+			        REMOVEFILTERS ( fct_production_stops[cause_name], fct_production_stops[cause_group] )
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Producción
+		lineageTag: 308d42a9-c277-5693-8b7f-480a3efc0a2d
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: 7ffaaf2f-8f97-5e84-9ec0-912338dc42a9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = {0}

@@ -1,0 +1,5 @@
+plan_code,plan_name_es,plan_name_en,interval_days,tolerance_days
+INSP,Inspección quincenal,Fortnightly inspection,14,3
+MENS,Preventivo mensual,Monthly PM,28,7
+TRIM,Preventivo trimestral,Quarterly PM,91,14
+ANUAL,Mayor anual,Annual overhaul,365,30

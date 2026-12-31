@@ -1,0 +1,5 @@
+machine_group,period,hydraulic_failures,operating_hours,failures_per_1000h,hours_lost_per_1000h,cost_mcop_per_1000h
+PH-07,1. Antes,62,14464.0,4.29,31.9,29.5
+PH-07,2. Después,4,4358.0,0.92,2.9,4.6
+Otras prensas hidráulicas,1. Antes,286,132154.0,2.16,13.4,19.7
+Otras prensas hidráulicas,2. Después,106,38945.0,2.72,13.2,18.8

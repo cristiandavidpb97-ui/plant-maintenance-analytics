@@ -1,0 +1,30 @@
+component_id,component_name_es,component_name_en,category,specialty,weibull_beta
+HID_BOMBA,Bomba hidráulica,Hydraulic pump,HID,MEC,1.8
+HID_SELLOS,Sellos y empaques de cilindro,Cylinder seals,HID,MEC,2.2
+HID_MANG,Mangueras y racores,Hoses and fittings,HID,MEC,1.5
+HID_VALV,Válvulas hidráulicas,Hydraulic valves,HID,MEC,1.2
+MEC_RODA,Rodamientos,Bearings,MEC,MEC,2.0
+MEC_TRANS,"Transmisión (correas, cadenas y acoples)","Drive train (belts, chains, couplings)",MEC,MEC,1.8
+MEC_GUIA,"Guías, bujes y columnas",Guides and bushings,MEC,MEC,1.6
+MEC_HUSI,Husillo,Spindle,MEC,MEC,1.7
+MEC_HERR,"Herramental, troquel o molde","Tooling, die or mould",MEC,MEC,1.3
+MEC_BANDA,Banda y rodillos,Belt and rollers,MEC,MEC,1.9
+MEC_FRENO,Freno y embrague,Brake and clutch,MEC,MEC,1.7
+LUB_SIST,Sistema de lubricación,Lubrication system,MEC,MEC,1.4
+EST_ESTR,"Estructura, guardas y seguridad","Frame, guards and safety",MEC,MEC,1.0
+ELE_MOTOR,Motor eléctrico,Electric motor,ELE,ELE,1.4
+ELE_VARI,Variador de frecuencia,Variable frequency drive,ELE,ELE,1.0
+ELE_CONT,"Contactores, relés y protecciones","Contactors, relays and protections",ELE,ELE,1.1
+ELE_RESI,Resistencias y termocuplas,Heaters and thermocouples,ELE,ELE,1.6
+ELE_CABL,Cableado y conexiones,Wiring and connections,ELE,ELE,1.0
+BAT_TRAC,Batería y sistema de tracción,Battery and traction system,ELE,ELE,1.6
+CTL_PLC,PLC y módulos,PLC and modules,CTL,INS,1.0
+CTL_SENS,Sensores y finales de carrera,Sensors and limit switches,CTL,INS,1.1
+CTL_HMI,HMI y comunicaciones,HMI and communications,CTL,INS,1.0
+CTL_SERVO,Servomotores y drives,Servo motors and drives,CTL,INS,1.0
+NEU_CIL,Cilindros y válvulas neumáticas,Pneumatic cylinders and valves,NEU,MEC,1.5
+NEU_FUGA,Red de aire y unidad de mantenimiento,Air lines and FRL unit,NEU,MEC,1.3
+TER_QUEM,Quemador y tren de gas,Burner and gas train,TER,INS,1.3
+TER_INTC,"Intercambiador, bombas y tuberías","Heat exchanger, pumps and piping",TER,MEC,1.6
+TER_REFR,Circuito de refrigeración,Refrigeration circuit,TER,MEC,1.4
+COM_AIRE,Unidad compresora y separador,Air end and separator,MEC,MEC,1.7

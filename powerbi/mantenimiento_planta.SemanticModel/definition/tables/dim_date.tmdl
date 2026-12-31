@@ -1,0 +1,177 @@
+table dim_date
+	lineageTag: 2474df95-13a5-5a9b-9c0f-8fc540ac0128
+	dataCategory: Time
+
+	column date_day
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 3fad258e-2877-5d25-8c21-b72046971eed
+		summarizeBy: none
+		sourceColumn: date_day
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 925d4ce2-3ef1-5b41-a64d-1cad28f72300
+		summarizeBy: none
+		sourceColumn: year_number
+
+		annotation SummarizationSetBy = User
+
+	column quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 74002611-4c77-53fa-9c5f-7f7c9587a0aa
+		summarizeBy: none
+		sourceColumn: quarter_number
+
+		annotation SummarizationSetBy = User
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d4a64e2-5c42-511d-b52d-52d6881355c4
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column month_name_es
+		dataType: string
+		lineageTag: 263f1350-9ed3-572f-b7ed-8c03e73bcec9
+		summarizeBy: none
+		sourceColumn: month_name_es
+		sortByColumn: month_number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b3123a5-5474-55b7-b7df-11550fef24b1
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = User
+
+	column month_start
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: acd120ed-28ae-5449-9efb-0001ab1ab109
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column iso_week
+		dataType: int64
+		formatString: 0
+		lineageTag: a276d289-2268-50a3-a9d4-33c483250298
+		summarizeBy: none
+		sourceColumn: iso_week
+
+		annotation SummarizationSetBy = User
+
+	column week_start
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4749b912-28d9-5000-aa12-75540702ac99
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b1fcc18-fcf6-5c06-a285-ca4bb41106c0
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = User
+
+	column day_name_es
+		dataType: string
+		lineageTag: 2f280f95-5172-5f99-be15-bee97a014d1e
+		summarizeBy: none
+		sourceColumn: day_name_es
+		sortByColumn: day_of_week
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_sunday
+		dataType: boolean
+		lineageTag: d2894009-d29f-50f5-9ebf-f400f7b1c18f
+		summarizeBy: none
+		sourceColumn: is_sunday
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_holiday
+		dataType: boolean
+		lineageTag: 74bd9a80-5447-5e69-a479-9c69a7efe906
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name
+		dataType: string
+		lineageTag: 38ea1071-07a8-59f6-b581-92be8232cfac
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_production_day
+		dataType: boolean
+		lineageTag: 738215be-f829-5383-948f-dd0cf3368ceb
+		summarizeBy: none
+		sourceColumn: is_production_day
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"date_day", type date},
+				            {"year_number", Int64.Type},
+				            {"quarter_number", Int64.Type},
+				            {"month_number", Int64.Type},
+				            {"month_name_es", type text},
+				            {"year_month", Int64.Type},
+				            {"month_start", type date},
+				            {"iso_week", Int64.Type},
+				            {"week_start", type date},
+				            {"day_of_week", Int64.Type},
+				            {"day_name_es", type text},
+				            {"is_sunday", type logical},
+				            {"is_holiday", type logical},
+				            {"holiday_name", type text},
+				            {"is_production_day", type logical}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

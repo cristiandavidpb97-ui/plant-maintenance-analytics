@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "mantenimiento_planta"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1d085884-d2cb-52c4-a670-0cca8d047049"
+  }
+}

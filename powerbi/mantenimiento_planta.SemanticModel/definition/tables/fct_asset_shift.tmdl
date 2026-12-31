@@ -1,0 +1,98 @@
+table fct_asset_shift
+	lineageTag: c011ac25-6007-5218-ba73-359bc15aa51d
+
+	column asset_id
+		dataType: string
+		isHidden
+		lineageTag: d0600500-d2f9-5a5f-a33a-46a332894ecd
+		summarizeBy: none
+		sourceColumn: asset_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_day
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 345808f1-226c-5264-ac58-48ae8a20a2c8
+		summarizeBy: none
+		sourceColumn: date_day
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shift_id
+		dataType: string
+		isHidden
+		lineageTag: 28e06870-f29d-5515-8bea-242d11263a31
+		summarizeBy: none
+		sourceColumn: shift_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 49b1ff91-5b43-5f44-8424-00bb22b59bdb
+		summarizeBy: sum
+		sourceColumn: scheduled_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column unplanned_down_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2a29b1a7-ed70-5822-8b88-336569ee546a
+		summarizeBy: sum
+		sourceColumn: unplanned_down_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_down_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6d408856-55d8-51cc-92dc-3d02c1ed7831
+		summarizeBy: sum
+		sourceColumn: planned_down_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3bf4f19b-6e76-5f16-91d9-a4973b108df7
+		summarizeBy: sum
+		sourceColumn: operating_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_asset_shift = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "\fct_asset_shift.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"asset_id", type text},
+				            {"date_day", type date},
+				            {"shift_id", type text},
+				            {"scheduled_hours", type number},
+				            {"unplanned_down_hours", type number},
+				            {"planned_down_hours", type number},
+				            {"operating_hours", type number}
+				        },
+				        "en-US"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

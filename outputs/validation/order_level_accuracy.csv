@@ -1,0 +1,12 @@
+check,orders,correct,accuracy_pct
+Tipo de orden,17750,17750,100
+Equipo (órdenes con equipo resuelto),17677,17677,100
+Técnico (órdenes con técnico),17143,17143,100
+Componente: todos los correctivos,6671,6564,98.39604257
+Componente: registrado en el CMMS,5913,5913,100
+Componente: inferido de la descripción,689,651,94.48476052
+Modo de falla: todos los correctivos,6671,6570,98.48598411
+Modo de falla: inferido de la descripción,691,657,95.07959479
+Fecha de inicio (± 1 min),17143,17143,100
+Fecha de fin (± 1 min),17141,17076,99.62079225
+Fecha de fin imputada (± 30 min),263,262,99.61977186

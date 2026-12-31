@@ -1,0 +1,17 @@
+class_id,class_name_es,class_name_en,area_id
+PH,Prensa hidráulica,Hydraulic press,EST
+TR,Troqueladora mecánica,Mechanical stamping press,EST
+IN,Inyectora de plástico,Injection moulding machine,INY
+CN,Centro de mecanizado CNC,CNC machining centre,MEC
+TO,Torno CNC,CNC lathe,MEC
+HO,Horno de curado,Curing oven,PIN
+CP,Cabina de pintura,Paint booth,PIN
+LV,Lavadora industrial de piezas,Industrial parts washer,PIN
+BT,Banda transportadora,Conveyor,ENS
+RS,Robot de soldadura,Welding robot,ENS
+CO,Compresor de tornillo,Screw compressor,SER
+CA,Caldera,Boiler,SER
+CH,Chiller,Chiller,SER
+TE,Torre de enfriamiento,Cooling tower,SER
+PG,Puente grúa,Overhead crane,EST
+MC,Montacargas eléctrico,Electric forklift,LOG

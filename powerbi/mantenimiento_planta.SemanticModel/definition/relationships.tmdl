@@ -1,0 +1,79 @@
+relationship 5ec604a4-eec6-535a-a23f-abc1611f4d81
+	fromColumn: fct_work_orders.date_day
+	toColumn: dim_date.date_day
+
+relationship 79c61fe7-5aa8-5484-a1c3-cd51c0e6d226
+	fromColumn: fct_work_orders.asset_id
+	toColumn: dim_asset.asset_id
+
+relationship 7d22ada6-920f-5a7d-9f1a-19c31a5e2181
+	fromColumn: fct_work_orders.shift_id
+	toColumn: dim_shift.shift_id
+
+relationship 0ff15062-4fa0-569a-9d23-8aab9363a482
+	fromColumn: fct_work_orders.order_type
+	toColumn: dim_order_type.order_type
+
+relationship 8762a788-dc5b-5ec2-943c-a182bb9deefd
+	fromColumn: fct_work_orders.component_id
+	toColumn: dim_component.component_id
+
+relationship dd01c42b-34a3-52ce-a9ce-012ac306feaa
+	fromColumn: fct_work_orders.failure_mode_id
+	toColumn: dim_failure_mode.failure_mode_id
+
+relationship b322c22c-8a44-5de2-ba91-3f30463dd2ff
+	fromColumn: fct_work_orders.technician_id
+	toColumn: dim_technician.technician_id
+
+relationship 1fa26e71-1332-55d3-86a2-d11bf159391a
+	fromColumn: fct_asset_shift.date_day
+	toColumn: dim_date.date_day
+
+relationship fc772031-e47b-5423-ad5a-5e82d4ebf5fb
+	fromColumn: fct_asset_shift.asset_id
+	toColumn: dim_asset.asset_id
+
+relationship 2e34e149-5339-5c64-b7f4-6cff0885b387
+	fromColumn: fct_asset_shift.shift_id
+	toColumn: dim_shift.shift_id
+
+relationship 3d5f7424-8412-554d-86cf-da0faa94557a
+	fromColumn: fct_parts_usage.date_day
+	toColumn: dim_date.date_day
+
+relationship af39e396-7761-5091-b886-76521519ed8f
+	fromColumn: fct_parts_usage.asset_id
+	toColumn: dim_asset.asset_id
+
+relationship 562c7c9e-bffb-514e-b83f-69053c05be17
+	fromColumn: fct_parts_usage.part_code
+	toColumn: dim_part.part_code
+
+relationship f0e5493c-e934-59e2-94b0-ba55ca4019dd
+	fromColumn: fct_production_stops.date_day
+	toColumn: dim_date.date_day
+
+relationship 7d53694b-03ed-5ed2-955f-c4abf00d0542
+	fromColumn: fct_production_stops.asset_id
+	toColumn: dim_asset.asset_id
+
+relationship 32b2b274-9712-5593-8d34-edf803607807
+	fromColumn: fct_production_stops.shift_id
+	toColumn: dim_shift.shift_id
+
+relationship 97358100-174b-548d-bb33-c105cef3b76f
+	fromColumn: fct_pm_compliance.date_day
+	toColumn: dim_date.date_day
+
+relationship 3cc805ec-dd53-5c67-a0b7-9e2e21f32ca0
+	fromColumn: fct_pm_compliance.asset_id
+	toColumn: dim_asset.asset_id
+
+relationship 4552fc6f-5e48-53ed-b01a-5f0bb25049ca
+	fromColumn: fct_pm_compliance.plan_code
+	toColumn: dim_pm_plan.plan_code
+
+relationship f3ce92b4-8240-5874-af7c-72b5278a20a4
+	fromColumn: kpi_backlog_week.week_start
+	toColumn: dim_date.date_day
